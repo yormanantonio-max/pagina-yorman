@@ -2,6 +2,7 @@
 <html lang="es" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
+  <base href="/catalogo_quebrutal/" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>¡Qué Brutal! — Catálogo Digital Gastronómico | Masa viva, fuego real, sabor brutal</title>
   <meta name="description" content="Catálogo digital oficial de ¡Qué Brutal! Pizzas napolitanas artesanales con fermentación Biga, pastichos, paellas por encargo y Especial Navideño en Maracay." />
@@ -150,8 +151,7 @@
       assets: {
         // Rutas locales de los logos oficiales
         logoFull: 'Logo qué brutal 4 png.png',
-        logoFlame: 'logo_llama_pura.png',
-        quienesSomosPoster: 'Quiénes somos copia.jpg'
+        logoFlame: 'logo_llama_pura.png'
       },
       paymentMethods: {
         usdCash: 'Efectivo USD (Billetes en buen estado)',
@@ -419,7 +419,7 @@
         presentation: 'Tamaño Mediano · 8 Porciones',
         dimensions: '33 CM de diámetro',
         yieldText: 'Ideal para compartir aprox. entre 2 personas',
-        localImage: 'ChatGPT Image 10 ago 2026, 04_59_06 p.m..png',
+        localImage: 'assets/pizzas/brutal-bacon.jpg',
         image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80',
         shortDescription: 'Equilibrio entre el ahumado de la tocineta, jamón, el dulzor del maíz tierno y nuestro pesto artesanal sobre masa madurada 24h.',
         fullDescription: 'Elaborada sobre nuestra masa artesanal con prefermento Biga de fermentación lenta, base de salsa de tomate artesanal, queso mozzarella gratinado, jamón, tocineta crocante, maíz dulce y coronada con hilos de salsa pesto de la casa.',
@@ -451,7 +451,7 @@
         presentation: 'Tamaño Mediano · 8 Porciones',
         dimensions: '33 CM de diámetro',
         yieldText: 'Ideal para compartir aprox. entre 2 personas',
-        localImage: 'ChatGPT Image 10 ago 2026, 05_34_23 p.m..png',
+        localImage: 'assets/pizzas/brutal-pepperoni.jpg',
         image: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=900&q=80',
         shortDescription: 'Pepperoni horneado hasta lograr bordes crujientes, combinado con jamón, maíz, pimentón y el toque herbal de nuestra salsa pesto.',
         fullDescription: 'Nuestra versión de autor del clásico pepperoni: base de masa Biga madurada, salsa artesanal, queso fundido, jamón, rodajas de pepperoni, granos de maíz dulce, julianas de pimentón y salsa pesto.',
@@ -484,7 +484,7 @@
         presentation: 'Tamaño Mediano · 8 Porciones',
         dimensions: '33 CM de diámetro',
         yieldText: 'Ideal para compartir aprox. entre 2 personas',
-        localImage: 'ChatGPT Image 10 ago 2026, 04_28_58 p.m..png',
+        localImage: 'assets/pizzas/brutal-napolitana.jpg',
         image: 'https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=900&q=80',
         shortDescription: 'La nobleza de lo clásico ejecutada con técnica de panadería artesanal: salsa pomodoro fragante, queso gratinado, jamón y pimentón.',
         fullDescription: 'El punto de partida de ¡Qué Brutal! Masa de fermentación lenta Biga (24h), salsa artesanal de tomates seleccionados, abundante queso fundido, jamón y tiras de pimentón horneado.',
@@ -611,7 +611,7 @@
         dimensions: 'Aprox. 600 G de lasaña',
         yieldText: 'Porción individual generosa',
         includes: 'Incluye Pan al Ajo + Refresco 400 ml',
-        localImage: 'ChatGPT Image 10 ago 2026, 11_51_08 p.m..png',
+        localImage: 'assets/pizzas/pasticho-lasana.jpg',
         image: 'https://images.unsplash.com/photo-1574894709920-11b28e7367e3?auto=format&fit=crop&w=900&q=80',
         shortDescription: 'Aprox. 600 g de lasaña artesanal con capas cargadas de carne, salsa bechamel y boloñesa de cocción lenta y corteza de queso gratinado.',
         fullDescription: 'Elaboración artesanal de ¡Qué Brutal! Capas bien definidas de pasta intercaladas con ragú de carne cocinado lentamente, salsa cremosa y una cubierta dorada de queso gratinado al horno. Viene acompañada de pan al ajo tostado y refresco de 400 ml.',
@@ -646,7 +646,7 @@
         dimensions: '32–34 CM de diámetro',
         yieldText: 'Para compartir entre 3 y 4 personas',
         includes: 'Incluye Pan al Ajo artesanal',
-        localImage: 'ChatGPT Image 12 ago 2026, 06_52_32 p.m..png',
+        localImage: 'assets/pizzas/paella-mariscos.jpg',
         image: 'https://images.unsplash.com/photo-1534080564583-6be75777b70a?auto=format&fit=crop&w=900&q=80',
         shortDescription: 'Preparación de celebración de 32–34 cm para compartir entre 3 y 4 personas, cargada de mariscos frescos y acompañada de pan al ajo.',
         fullDescription: 'Arroz en su punto exacto cocinado en caldo concentrado de mariscos y sofrito artesanal, coronado con abundantes frutos del mar (camarones, calamares, mejillones y cangrejo). Preparada al momento bajo encargo para garantizar frescura total en tu mesa.',
@@ -1538,7 +1538,7 @@
                     >
                       <div className="absolute inset-0">
                         <SmartImage
-                          localSrc="ChatGPT Image 10 ago 2026, 04_59_06 p.m..png"
+                          localSrc="assets/pizzas/brutal-bacon.jpg"
                           fallbackSrc="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=85"
                           alt="Catálogo ¡Qué Brutal!"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
