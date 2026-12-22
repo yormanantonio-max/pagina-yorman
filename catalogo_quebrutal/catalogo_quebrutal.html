@@ -164,18 +164,48 @@
        ========================================================================== */
     const CATALOG_DATA = [
       // ------------------------------------------------------------------------
-      // SECCIÓN TEMPORAL: ESPECIAL NAVIDEÑO (4 PRODUCTOS INICIALES)
+      // SECCIÓN TEMPORAL: ESPECIAL NAVIDEÑO (EXCLUSIVAMENTE 4 PREPARACIONES)
+      // Orden oficial: 1. Hallaca Venezolana, 2. Pan de Jamón, 3. Asado Negro,
+      //                4. Pollo Enrollado Navideño (único; sin duplicar).
       // ------------------------------------------------------------------------
       {
+        id: 'nav-hallaca-venezolana',
+        name: 'Hallaca Venezolana',
+        subtitle: 'Tradición decembrina envuelta en hoja de plátano',
+        section: 'navidad',
+        category: 'navidad',
+        priceUSD: null,
+        priceLabel: 'Consultar disponibilidad',
+        currency: 'USD',
+        badge: 'Tradición venezolana',
+        tags: ['Tradición venezolana', 'Por encargo'],
+        availability: 'Disponible por encargo programado',
+        orderModality: 'Por encargo',
+        presentation: '',
+        dimensions: '',
+        yieldText: 'Ideal para compartir en familia',
+        localImage: 'assets/navidad/hallaca-venezolana.jpg',
+        image: null,
+        imagePosition: 'center',
+        shortDescription: 'Emblema indiscutible de la mesa navideña venezolana, elaborada artesanalmente por encargo para celebrar en familia.',
+        fullDescription: 'Preparación tradicional venezolana de temporada decembrina. Consulta disponibilidad, presentaciones y detalles de pedido directamente por WhatsApp.',
+        ingredients: [],
+        craftNotes: 'Elaborada bajo pedido anticipado para preservar la tradición y calidad en tu mesa.',
+        whatsappActionLabel: 'Consultar disponibilidad',
+        published: true,
+        order: 1
+      },
+      {
         id: 'nav-pan-de-jamon',
-        name: 'Pan de Jamón Artesanal',
+        name: 'Pan de Jamón',
         subtitle: 'Masa suave enriquecida & relleno tradicional generoso',
         section: 'navidad',
         category: 'navidad',
-        priceUSD: null, // Precio ajustable o consulta directa según fecha de zafra
+        priceUSD: null,
         priceLabel: 'Consultar zafra',
         currency: 'USD',
-        badge: 'ESTRELLA NAVIDEÑA 🎄',
+        badge: 'Especial navideño',
+        tags: ['Especial navideño', 'Tradición venezolana', 'Por encargo'],
         availability: 'Disponible por encargo programado',
         orderModality: 'Reserva anticipada para entregas decembrinas',
         presentation: 'Pieza familiar tradicional',
@@ -183,6 +213,7 @@
         yieldText: 'Ideal para compartir en familia (8 a 10 porciones)',
         localImage: 'Pan de Jamón.jpg',
         image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80',
+        imagePosition: 'center',
         shortDescription: 'El clásico indiscutible de la mesa navideña venezolana, elaborado con masa suave de fermentación cuidada, abundante jamón ahumado, tocineta, pasas y aceitunas.',
         fullDescription: 'Elaborado bajo técnica de panadería artesanal con amasado controlado para lograr una miga suave, ligera y aromática. Relleno equilibrado en cada vuelta y horneado hasta obtener un dorado uniforme y brillante.',
         ingredients: [
@@ -196,49 +227,19 @@
         craftNotes: 'Control riguroso de tiempos de fermentación y temperatura de horneado para garantizar humedad interna y corteza suave.',
         whatsappActionLabel: 'Consultar disponibilidad',
         published: true,
-        order: 1
-      },
-      {
-        id: 'nav-ponche-crema',
-        name: 'Ponche Crema Artesanal',
-        subtitle: 'Textura aterciopelada & receta tradicional de la casa',
-        section: 'navidad',
-        category: 'navidad',
-        priceUSD: null,
-        priceLabel: 'Consultar zafra',
-        currency: 'USD',
-        badge: 'EDICIÓN ESPECIAL 🥂',
-        availability: 'Disponible por encargo',
-        orderModality: 'Pedido directo para brindis y obsequios',
-        presentation: 'Botella de vidrio sellada',
-        dimensions: 'Presentación clásica',
-        yieldText: 'Ideal para brindis familiar',
-        localImage: 'Ponche Crema.jpg',
-        image: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=80',
-        shortDescription: 'Cremoso, aromático y equilibrado. Preparado artesanalmente con base láctea reducida, especias dulces cálidas y ron venezolano.',
-        fullDescription: 'Licor cremoso tradicional venezolano ejecutado con técnica de pastelería y coctelería de autor. Sin conservantes artificiales, logrando una emulsión sedosa en paladar con notas sutiles de vainilla, canela y nuez moscada.',
-        ingredients: [
-          'Base láctea condensada y cremosa',
-          'Yemas pasteurizadas a fuego lento',
-          'Ron añejo seleccionado',
-          'Vainilla y especias dulces',
-          'Toque aromático cítrico'
-        ],
-        craftNotes: 'Cocción controlada a baño de María para lograr densidad perfecta. Servir bien frío o con hielo.',
-        whatsappActionLabel: 'Pedir por WhatsApp',
-        published: true,
         order: 2
       },
       {
         id: 'nav-asado-negro',
-        name: 'Asado Negro Tradicional',
+        name: 'Asado Negro',
         subtitle: 'Cocción lenta en reducción oscura de papelón y especias',
         section: 'navidad',
         category: 'navidad',
         priceUSD: null,
         priceLabel: 'Cotizar porción / pieza',
         currency: 'USD',
-        badge: 'TRADICIÓN CARAQUEÑA 🥩',
+        badge: 'Tradición venezolana',
+        tags: ['Tradición venezolana', 'Por encargo'],
         availability: 'Preparación exclusiva por encargo',
         orderModality: 'Requiere reserva previa (mínimo 48h)',
         presentation: 'Bandeja en medallones con su salsa',
@@ -246,6 +247,7 @@
         yieldText: 'Ideal para cenas de Navidad y Fin de Año',
         localImage: 'asado negro.jpg',
         image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80',
+        imagePosition: 'center',
         shortDescription: 'Corte de res sellado en caramelo oscuro de papelón y estofado lentamente hasta alcanzar una terneza excepcional y una salsa brillante.',
         fullDescription: 'Uno de los grandes emblemas de la gastronomía decembrina venezolana. Sellado con paciencia en melado de papelón y cocinado a fuego bajo con vegetales aromáticos y vino, logrando medallones tiernos bañados en salsa espesa.',
         ingredients: [
@@ -269,7 +271,8 @@
         priceUSD: null,
         priceLabel: 'Cotizar porción / pieza',
         currency: 'USD',
-        badge: 'CENA DE GALA 🌟',
+        badge: 'Especial navideño',
+        tags: ['Especial navideño', 'Por encargo'],
         availability: 'Preparación exclusiva por encargo',
         orderModality: 'Requiere reserva previa (mínimo 48h)',
         presentation: 'Pieza entera o rebanada en bandeja',
@@ -277,6 +280,7 @@
         yieldText: 'Ideal para compartir en mesa navideña',
         localImage: 'pollo enrollado.jpg',
         image: 'https://images.unsplash.com/photo-1606728035253-49e8a23146de?auto=format&fit=crop&w=900&q=80',
+        imagePosition: '50% 68%',
         shortDescription: 'Suprema de pollo deshuesada y rellena con ingredientes clásicos de la temporada, bridada a mano y horneada con glaseado dorado.',
         fullDescription: 'Preparación festiva de alta presentación en mesa. Relleno balanceado de jamón, tocineta, vegetales asados y frutos de temporada, horneado cuidando la temperatura interna para conservar toda su jugosidad.',
         ingredients: [
@@ -290,99 +294,6 @@
         whatsappActionLabel: 'Solicitar cotización',
         published: true,
         order: 4
-      },
-      {
-        id: 'nav-dulce-lechosa',
-        name: 'Dulce de Lechosa Tradicional',
-        subtitle: 'Láminas cristalinas en almíbar especiado de papelón y clavos',
-        section: 'navidad',
-        category: 'navidad',
-        priceUSD: null,
-        priceLabel: 'Consultar zafra',
-        currency: 'USD',
-        badge: 'TRADICIÓN CRIOLLA 🍯',
-        availability: 'Disponible por encargo de temporada',
-        orderModality: 'Reserva previa para cenas y compartir familiar',
-        presentation: 'Frasco de vidrio sellado / Envase familiar',
-        dimensions: 'Presentación tradicional',
-        yieldText: 'Ideal para la sobremesa navideña familiar',
-        localImage: 'dulce de lechosa navideño.jpg',
-        image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80',
-        shortDescription: 'El postre insignia de la Navidad venezolana: láminas tiernas y cristalinas de lechosa verde cocinadas con paciencia en suave almíbar de papelón, canela y clavitos de olor.',
-        fullDescription: 'Preparado siguiendo la receta tradicional de la abuela con técnica depurada de dulcería criolla. La fruta adquiere un brillo translúcido inconfundible y una textura suave que se deshace en paladar, sumergida en un melado perfumado con especias dulces.',
-        ingredients: [
-          'Lechosa verde seleccionada',
-          'Papelón moreno artesanal',
-          'Clavos de olor aromáticos',
-          'Canela en rama',
-          'Toque sutil de vainilla'
-        ],
-        craftNotes: 'Puntaje exacto de cocción lenta para lograr el color ámbar brillante sin amargar el caramelo ni perder la consistencia firme de la lámina.',
-        whatsappActionLabel: 'Pedir por WhatsApp',
-        published: true,
-        order: 5
-      },
-      {
-        id: 'nav-torta-negra',
-        name: 'Torta Negra Navideña',
-        subtitle: 'Frutos macerados en licor añejo, cacao venezolano & especias',
-        section: 'navidad',
-        category: 'navidad',
-        priceUSD: null,
-        priceLabel: 'Consultar zafra',
-        currency: 'USD',
-        badge: 'EDICIÓN DE GALA 🎂',
-        availability: 'Disponible bajo pedido anticipado',
-        orderModality: 'Maceración de autor con entrega programada',
-        presentation: 'Pieza entera decorada',
-        dimensions: 'Formato festivo (~1 kg)',
-        yieldText: 'Rinde de 10 a 12 porciones',
-        localImage: 'torta negra navideña venezolana.jpg',
-        image: 'https://images.unsplash.com/photo-1606728035253-49e8a23146de?auto=format&fit=crop&w=900&q=80',
-        shortDescription: 'Receta tradicional de gala con abundante maceración de ciruelas pasas, frutos secos y cáscaras confitadas en licor aromático y cacao oscuro venezolano.',
-        fullDescription: 'Suntuosa torta navideña de textura húmeda y aroma profundo. Los frutos secos y pasas son reposados durante meses en una mezcla de ron añejo y vino dulce, integrándose a una masa oscura enriquecida con cacao puro, nueces, almendras y canela.',
-        ingredients: [
-          'Frutos macerados en ron añejo',
-          'Ciruelas pasas y nueces seleccionadas',
-          'Cacao oscuro venezolano de autor',
-          'Especias cálidas de Navidad',
-          'Melado suave y especiado'
-        ],
-        craftNotes: 'Maceración prolongada que garantiza humedad interna continua y un bouquet festivo inigualable en cada rebanada.',
-        whatsappActionLabel: 'Pedir por WhatsApp',
-        published: true,
-        order: 6
-      },
-      {
-        id: 'nav-torta-pina',
-        name: 'Torta de Piña Tradicional',
-        subtitle: 'Bizcochuelo acaramelado con rodajas de piña y guindas',
-        section: 'navidad',
-        category: 'navidad',
-        priceUSD: null,
-        priceLabel: 'Consultar zafra',
-        currency: 'USD',
-        badge: 'CLÁSICO DE CELEBRACIÓN 🍍',
-        availability: 'Disponible para delivery y encargo',
-        orderModality: 'Horneada fresca para tu celebración',
-        presentation: 'Torta entera acaramelada',
-        dimensions: 'Diámetro 24 cm',
-        yieldText: 'Rinde de 10 a 12 porciones',
-        localImage: 'torta de piña venezolana.jpg',
-        image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80',
-        shortDescription: 'La consentida de las celebraciones familiares: bizcocho húmedo y esponjoso de mantequilla bañado en caramelo dorado con rodajas de piña y cerezas.',
-        fullDescription: 'Clásico indiscutible de las mesas festivas venezolanas. Horneada sobre una base de caramelo ámbar brillante con coronas de piña en su jugo y guindas, logrando un bizcocho jugoso, aireado y con el equilibrio exacto entre el dulzor del caramelo y la frescura de la fruta.',
-        ingredients: [
-          'Rodajas de piña en almíbar',
-          'Caramelo rubio artesanal',
-          'Masa esponjosa de mantequilla',
-          'Guindas marrasquino',
-          'Jugo natural de piña'
-        ],
-        craftNotes: 'Desmoldado en caliente para que el caramelo y los jugos de la piña impregnen profundamente la miga del bizcochuelo.',
-        whatsappActionLabel: 'Pedir por WhatsApp',
-        published: true,
-        order: 7
       },
 
       // ------------------------------------------------------------------------
@@ -730,7 +641,7 @@
     /* ==========================================================================
        6. COMPONENTE DE IMAGEN CON SOPORTE LOCAL Y RESPALDO AUTOMÁTICO
        ========================================================================== */
-    function SmartImage({ localSrc, fallbackSrc, alt, className }) {
+    function SmartImage({ localSrc, fallbackSrc, alt, className, style }) {
       const [imgSrc, setImgSrc] = useState(localSrc || fallbackSrc);
       const [triedFallback, setTriedFallback] = useState(false);
 
@@ -753,6 +664,7 @@
           onError={handleError}
           loading="lazy"
           className={className}
+          style={style}
         />
       );
     }
@@ -1598,9 +1510,9 @@
                         <div className="grid grid-rows-2 gap-1 overflow-hidden">
                           <div className="relative overflow-hidden">
                             <SmartImage
-                              localSrc="Ponche Crema.jpg"
-                              fallbackSrc="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=600&q=80"
-                              alt="Ponche Crema artesanal"
+                              localSrc="assets/navidad/hallaca-venezolana.jpg"
+                              fallbackSrc={null}
+                              alt="Hallaca venezolana tradicional"
                               className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
                             />
                           </div>
@@ -1827,51 +1739,211 @@
           )}
 
           {/* ====================================================================
-              VISTA 2: ESPECIAL NAVIDEÑO (SECCIÓN 6.4 DEL DOCUMENTO MAESTRO)
+              VISTA 2: ESPECIAL NAVIDEÑO (4 PREPARACIONES PROTAGONISTAS)
               ==================================================================== */}
           {activeView === 'navidad' && isChristmasSeason && (
-            <main className="flex-1 christmas-glow">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-                {/* Barra de Retorno y Cambio Rápido de Experiencia */}
-                <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <main className="flex-1 editorial-bg">
+              <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+                {/* Navegación interna discreta */}
+                <div className="flex flex-wrap items-center justify-between gap-2.5 mb-6">
                   <button
+                    type="button"
                     onClick={() => navigateTo('portada')}
-                    className="px-3.5 py-2 rounded-xl bg-qb-graphite hover:bg-qb-surface border border-qb-border text-xs font-bold text-gray-200 flex items-center gap-1.5"
+                    className="px-3.5 py-2 rounded-xl bg-[#111418] hover:bg-qb-surface border border-white/10 text-xs font-semibold text-gray-200 flex items-center gap-1.5 transition-colors"
                   >
-                    <span>←</span>
+                    <span aria-hidden="true">←</span>
                     <span>Volver a Portada</span>
                   </button>
+
                   <button
-                    onClick={() => navigateTo('catalogo', 'all')}
-                    className="px-4 py-2 rounded-xl bg-qb-surface hover:bg-qb-orange/20 border border-qb-orange/40 text-xs font-extrabold text-qb-amber flex items-center gap-1.5"
+                    type="button"
+                    onClick={() => navigateTo('catalogo', 'pizzas')}
+                    className="px-3.5 py-2 rounded-xl bg-[#111418] hover:bg-qb-surface border border-qb-orange/35 text-xs font-bold text-qb-amber flex items-center gap-1.5 transition-colors"
                   >
-                    <span>🍕</span>
-                    <span>Ir al Catálogo Permanente ¡Qué Brutal! →</span>
+                    <span>Especial Tradicional</span>
+                    <span aria-hidden="true">→</span>
                   </button>
                 </div>
 
-                {/* Cabecera del Especial Navideño */}
-                <div className="rounded-3xl bg-gradient-to-r from-qb-graphite via-[#1f1614] to-qb-graphite border border-qb-gold/40 p-6 sm:p-8 mb-8">
-                  <span className="inline-block px-3 py-1 rounded-full bg-qb-red/30 border border-qb-gold/40 text-qb-gold text-xs font-extrabold uppercase tracking-wider">
-                    🎄 {SEASONAL_CONFIG.subtitle}
-                  </span>
-                  <h1 className="font-display text-3xl sm:text-5xl font-black text-white mt-2">
-                    {SEASONAL_CONFIG.title}
-                  </h1>
-                  <p className="text-sm sm:text-base text-gray-300 mt-2 max-w-2xl">
-                    {SEASONAL_CONFIG.coverDescription} {SEASONAL_CONFIG.notice}
-                  </p>
+                {/* Cabecera Editorial del Especial Navideño */}
+                <div className="rounded-2xl overflow-hidden bg-[#111418] border border-qb-gold/35 shadow-xl mb-6 sm:mb-8 relative">
+                  <div
+                    className="absolute inset-0 pointer-events-none"
+                    style={{
+                      background:
+                        'radial-gradient(ellipse 65% 85% at 100% 0%, rgba(192,25,10,0.16) 0%, transparent 65%), radial-gradient(ellipse 55% 75% at 0% 100%, rgba(212,163,89,0.12) 0%, transparent 65%)'
+                    }}
+                  />
+                  <div className="relative p-6 sm:p-8 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+                    <div>
+                      <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-qb-gold">
+                        Temporada Decembrina · Por Encargo
+                      </span>
+                      <h1 className="font-display text-3xl sm:text-5xl font-black text-white mt-1.5 tracking-tight">
+                        {SEASONAL_CONFIG.title}
+                      </h1>
+                      <p className="text-xs sm:text-sm text-gray-300 mt-2.5 max-w-2xl leading-relaxed">
+                        Tradición venezolana, celebración y gastronomía artesanal de autor. Cuatro preparaciones emblemáticas elaboradas bajo pedido anticipado para compartir en familia.
+                      </p>
+                    </div>
+                    <div className="shrink-0 flex flex-wrap gap-2 text-[11px] font-mono font-semibold text-qb-cream">
+                      <span className="px-3 py-1.5 rounded-lg bg-black/50 border border-qb-gold/30 text-qb-gold">
+                        4 preparaciones
+                      </span>
+                      <span className="px-3 py-1.5 rounded-lg bg-black/50 border border-white/10">
+                        Solo por encargo
+                      </span>
+                    </div>
+                  </div>
                 </div>
 
-                {/* Grilla de los 4 Productos Navideños (Sin subcategorías adicionales) */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {christmasProducts.map((product) => (
-                    <ProductCard
-                      key={product.id}
-                      product={product}
-                      onSelect={setActiveProduct}
-                    />
+                {/* Acceso rápido a las 4 preparaciones (navegación fluida en móvil) */}
+                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 mb-6 sm:mb-8">
+                  {christmasProducts.map((item, idx) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => {
+                        const el = document.getElementById(item.id);
+                        if (el) {
+                          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                      }}
+                      className="shrink-0 px-3.5 py-2 rounded-xl bg-[#111418] hover:bg-qb-surface border border-white/10 hover:border-qb-gold/50 text-xs font-semibold text-gray-200 hover:text-white transition-colors flex items-center gap-2"
+                    >
+                      <span className="text-[10px] font-mono font-bold text-qb-gold">
+                        0{idx + 1}
+                      </span>
+                      <span>{item.name}</span>
+                    </button>
                   ))}
+                </div>
+
+                {/* Grilla Protagonista de las 4 Preparaciones Navideñas en Orden Oficial */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
+                  {christmasProducts.map((product, idx) => (
+                    <article
+                      key={product.id}
+                      id={product.id}
+                      className="group rounded-2xl overflow-hidden bg-[#111418] border border-qb-gold/25 hover:border-qb-gold/60 shadow-xl flex flex-col justify-between transition-all"
+                    >
+                      <div>
+                        {/* Fotografía protagonista limpia (sin etiquetas sobre el centro del plato) */}
+                        <button
+                          type="button"
+                          onClick={() => setActiveProduct(product)}
+                          className="relative aspect-[16/10] w-full bg-black overflow-hidden block text-left"
+                          aria-label={`Ver detalles de ${product.name}`}
+                        >
+                          <SmartImage
+                            localSrc={product.localImage}
+                            fallbackSrc={product.image}
+                            alt={product.name}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                            style={{ objectPosition: product.imagePosition || 'center' }}
+                          />
+                          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#111418] via-[#111418]/40 to-transparent" />
+                          <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-sm border border-qb-gold/40 text-qb-gold text-[10px] font-mono font-bold tracking-wider">
+                            0{idx + 1}
+                          </span>
+                        </button>
+
+                        {/* Cuerpo editorial del producto */}
+                        <div className="p-5 sm:p-6">
+                          {/* Etiquetas discretas */}
+                          {product.tags && product.tags.length > 0 && (
+                            <div className="flex flex-wrap gap-1.5 mb-2.5">
+                              {product.tags.map((tag, ti) => (
+                                <span
+                                  key={ti}
+                                  className={`px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider border ${
+                                    tag === 'Por encargo'
+                                      ? 'bg-qb-red/15 border-qb-red/35 text-[#fca5a5]'
+                                      : 'bg-qb-gold/10 border-qb-gold/30 text-qb-gold'
+                                  }`}
+                                >
+                                  {tag}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+
+                          <h2 className="font-display text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight">
+                            {product.name}
+                          </h2>
+                          <p className="text-xs sm:text-sm font-medium text-qb-orange mt-1">
+                            {product.subtitle}
+                          </p>
+                          <p className="text-xs sm:text-sm text-gray-300 mt-3 leading-relaxed">
+                            {product.shortDescription}
+                          </p>
+
+                          {/* Modalidad de cotización / disponibilidad claramente visible */}
+                          <div className="mt-4 pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                              <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-gray-400 block">
+                                Modalidad
+                              </span>
+                              <span className="text-sm sm:text-base font-bold text-qb-gold">
+                                {product.priceUSD !== null && product.priceUSD !== undefined
+                                  ? `$${product.priceUSD.toFixed(2).replace('.', ',')}`
+                                  : product.priceLabel}
+                              </span>
+                            </div>
+                            {product.orderModality && (
+                              <span className="text-[11px] text-gray-400 text-right max-w-[200px] leading-snug">
+                                {product.orderModality}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Acciones: WhatsApp principal + Ficha completa */}
+                      <div className="px-5 pb-5 sm:px-6 sm:pb-6 flex items-center gap-2.5">
+                        <a
+                          href={buildWhatsAppUrl(product)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex-1 min-h-[46px] px-4 py-3 rounded-xl bg-qb-red hover:bg-[#d92110] active:scale-[0.99] text-white text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 text-center"
+                        >
+                          <span>{product.whatsappActionLabel || 'Consultar por WhatsApp'}</span>
+                          <span aria-hidden="true">→</span>
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => setActiveProduct(product)}
+                          className="min-h-[46px] px-4 py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/15 text-xs font-bold text-gray-200 transition-colors shrink-0"
+                        >
+                          Ver ficha
+                        </button>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+
+                {/* Enlace de transición hacia la Carta Tradicional */}
+                <div className="mt-10 pt-6 border-t border-white/10">
+                  <button
+                    type="button"
+                    onClick={() => navigateTo('catalogo', 'pizzas')}
+                    className="w-full rounded-2xl p-5 sm:p-6 bg-[#111418] hover:bg-qb-surface border border-qb-orange/30 hover:border-qb-orange/60 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left"
+                  >
+                    <div>
+                      <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-qb-orange block">
+                        Oferta Permanente
+                      </span>
+                      <span className="font-display text-xl sm:text-2xl font-black text-white block mt-0.5">
+                        ¿Buscas pizzas, pastichos o paellas?
+                      </span>
+                      <span className="text-xs text-gray-400 block mt-1">
+                        Explora las tres categorías de nuestro Especial Tradicional.
+                      </span>
+                    </div>
+                    <span className="px-4 py-2.5 rounded-xl bg-qb-orange/15 border border-qb-orange/40 text-qb-amber text-xs font-bold uppercase tracking-wider shrink-0 text-center">
+                      Ver Carta Tradicional →
+                    </span>
+                  </button>
                 </div>
               </div>
             </main>
