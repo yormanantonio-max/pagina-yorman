@@ -463,17 +463,18 @@
         section: 'catalogo',
         category: 'pizzas',
         isFlagship: false,
-        priceUSD: null,
-        priceLabel: 'Cotizar por bandeja',
+        priceUSD: 12.00,
         currency: 'USD',
         badge: 'PASAPALOS & EVENTOS 🎉',
         availability: 'Disponible bajo pedido anticipado',
         orderModality: 'Por encargo para reuniones, fiestas y eventos',
-        presentation: 'Bandejas por encargo',
+        presentation: 'Bandeja de aproximadamente 60 bocados',
         dimensions: 'Formato pasapalo individual',
-        yieldText: 'Adaptable al número de invitados',
+        yieldText: 'Ideal para reuniones y eventos',
+        includes: 'Contenido: Aproximadamente 60 bocados',
         localImage: 'assets/pizzas/mini-pizzas.jpg',
-        image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=80',
+        image: null,
+        imagePosition: '50% 52%',
         shortDescription: 'Toda la calidad de nuestra masa artesanal fermentada y salsa de autor llevada al formato de pasapalos para tus celebraciones.',
         fullDescription: 'Mini pizzas elaboradas artesanalmente una a una, horneadas con salsa pomodoro de la casa, queso gratinado y los toppings clásicos de ¡Qué Brutal!. Ideales para compartir en cumpleaños, reuniones familiares o eventos corporativos.',
         ingredients: [
@@ -483,7 +484,7 @@
           'Opciones con Jamón, Maíz o Pepperoni'
         ],
         craftNotes: 'Se entregan listas para servir o calentar ligeramente manteniendo su textura suave y esponjosa.',
-        whatsappActionLabel: 'Solicitar cotización',
+        whatsappActionLabel: 'Pedir por WhatsApp',
         published: true,
         order: 6
       },
@@ -740,6 +741,7 @@
                 fallbackSrc={product.image}
                 alt={product.name}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                style={product.imagePosition ? { objectPosition: product.imagePosition } : undefined}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-qb-graphite via-black/25 to-transparent" />
 
@@ -909,6 +911,7 @@
                 fallbackSrc={product.image}
                 alt={product.name}
                 className="w-full h-full object-cover"
+                style={product.imagePosition ? { objectPosition: product.imagePosition } : undefined}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-qb-graphite via-black/40 to-black/20" />
 
