@@ -1317,9 +1317,10 @@
           eyebrow: 'Categoría 02 · Pastas al Horno',
           description: 'Capas generosas de pasta artesanal, ragú de carne de cocción lenta, bechamel sedosa y corteza de queso fundido al horno.',
           meta: 'Aprox. 600 g · Pan al ajo + Refresco',
-          localImage: 'assets/pizzas/pasticho-lasana.jpg',
-          fallbackImage: 'https://images.unsplash.com/photo-1574894709920-11b28e7367e3?auto=format&fit=crop&w=900&q=80',
-          origin: '50% 54%',
+          localImage: 'assets/pizzas/pastichos-banner.jpg',
+          fallbackImage: null,
+          origin: '50% 60%',
+          noZoom: true,
           accent: 'red',
           count: permanentPastichos.length,
           displayedCount: displayedPastichos.length
@@ -2138,6 +2139,7 @@
                               fallbackSrc={cat.fallbackImage}
                               alt={cat.title}
                               className="w-full h-full object-cover object-center"
+                              style={cat.noZoom ? { objectPosition: cat.origin } : undefined}
                             />
                           </div>
                           <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-black/20" />
@@ -2289,6 +2291,7 @@
                             fallbackSrc={activeCatMeta.fallbackImage}
                             alt={activeCatMeta.title}
                             className="w-full h-full object-cover object-center"
+                            style={activeCatMeta.noZoom ? { objectPosition: activeCatMeta.origin } : undefined}
                           />
                         </div>
                         <div className="absolute inset-0 bg-gradient-to-t from-[#111418] via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:via-transparent md:to-[#111418]/90" />
