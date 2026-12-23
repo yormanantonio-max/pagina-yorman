@@ -315,7 +315,8 @@
         dimensions: '33 CM de diámetro',
         yieldText: 'Ideal para compartir aprox. entre 2 personas',
         localImage: 'assets/pizzas/brutal-bacon.jpg',
-        image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80',
+        image: null,
+        imagePosition: '50% 52%',
         shortDescription: 'Equilibrio entre el ahumado de la tocineta, jamón, el dulzor del maíz tierno y nuestro pesto artesanal sobre masa madurada 24h.',
         fullDescription: 'Elaborada sobre nuestra masa artesanal con prefermento Biga de fermentación lenta, base de salsa de tomate artesanal, queso mozzarella gratinado, jamón, tocineta crocante, maíz dulce y coronada con hilos de salsa pesto de la casa.',
         ingredients: [
@@ -329,7 +330,7 @@
         craftNotes: 'Masa viva fermentada con prefermento Biga (24h) para lograr un borde alveolado, ligero y de alta digestibilidad.',
         whatsappActionLabel: 'Pedir por WhatsApp',
         published: true,
-        order: 4
+        order: 3
       },
       {
         id: 'pizza-brutal-pepperoni',
@@ -488,7 +489,7 @@
         craftNotes: 'Se entregan listas para servir o calentar ligeramente manteniendo su textura suave y esponjosa.',
         whatsappActionLabel: 'Pedir por WhatsApp',
         published: true,
-        order: 3
+        order: 4
       },
 
       // ------------------------------------------------------------------------
@@ -1250,8 +1251,9 @@
           description: 'Pizzas napolitanas artesanales con fermentación Biga madurada durante 24 horas, borde alveolado y salsa de autor en formato de 33 cm (8 porciones) y versión Mini Pizzas para eventos.',
           meta: '33 CM · 8 Porciones · Mini Pizzas',
           localImage: 'assets/pizzas/brutal-bacon.jpg',
-          fallbackImage: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80',
-          origin: '50% 53%',
+          fallbackImage: null,
+          origin: '50% 52%',
+          noZoom: true,
           accent: 'orange',
           count: permanentPizzas.length,
           displayedCount: displayedPizzas.length
@@ -1570,12 +1572,12 @@
                       {/* Mosaico 3 columnas enfocado en fotografía de plato: pizzas, pastichos y paellas */}
                       <div className="grid grid-cols-3 gap-1 h-56 sm:h-64 bg-black overflow-hidden">
                         <div className="relative overflow-hidden">
-                          <div className="w-full h-full scale-[2.65] origin-[50%_53%]">
+                          <div className="w-full h-full">
                             <SmartImage
                               localSrc="assets/pizzas/brutal-bacon.jpg"
-                              fallbackSrc="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=85"
+                              fallbackSrc={null}
                               alt="Pizzas artesanales ¡Qué Brutal!"
-                              className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                              className="w-full h-full object-cover object-[50%_52%] group-hover:scale-105 transition-transform duration-700"
                             />
                           </div>
                           <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/85 to-transparent" />
@@ -1648,12 +1650,12 @@
                   <article className="rounded-2xl overflow-hidden bg-[#111418] border border-qb-orange/30 max-w-2xl mx-auto shadow-xl">
                     <div className="grid grid-cols-3 gap-1 h-56 sm:h-64 bg-black overflow-hidden">
                       <div className="relative overflow-hidden">
-                        <div className="w-full h-full scale-[2.65] origin-[50%_53%]">
+                        <div className="w-full h-full">
                           <SmartImage
                             localSrc="assets/pizzas/brutal-bacon.jpg"
-                            fallbackSrc="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=85"
+                            fallbackSrc={null}
                             alt="Pizzas artesanales"
-                            className="w-full h-full object-cover object-center"
+                            className="w-full h-full object-cover object-[50%_52%]"
                           />
                         </div>
                       </div>
@@ -2076,7 +2078,7 @@
                         {/* Fotografía representativa enfocada en el plato */}
                         <div className="absolute inset-0 overflow-hidden bg-black">
                           <div
-                            className={`w-full h-full scale-[2.65] transition-transform duration-500 ${
+                            className={`w-full h-full ${cat.noZoom ? '' : 'scale-[2.65]'} transition-transform duration-500 ${
                               isSelected ? 'brightness-90' : 'brightness-55 group-hover:brightness-75'
                             }`}
                             style={{ transformOrigin: cat.origin }}
@@ -2229,7 +2231,7 @@
                       {/* Imagen representativa de la categoría */}
                       <div className="relative h-40 sm:h-48 md:h-auto md:min-h-[195px] md:col-span-5 bg-black overflow-hidden">
                         <div
-                          className="absolute inset-0 scale-[2.65]"
+                          className={`absolute inset-0 ${activeCatMeta.noZoom ? '' : 'scale-[2.65]'}`}
                           style={{ transformOrigin: activeCatMeta.origin }}
                         >
                           <SmartImage
