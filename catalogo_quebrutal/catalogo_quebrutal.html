@@ -588,25 +588,9 @@
     /* ==========================================================================
        5. UTILIDADES DE CONTACTO Y FORMATO
        ========================================================================== */
-    const buildWhatsAppUrl = (product, customMessage = null, useSecondary = false) => {
-      const targetPhone = useSecondary
-        ? BRAND_CONFIG.contacts.secondary.waNumber
-        : BRAND_CONFIG.contacts.primary.waNumber;
+    const OFFICIAL_WHATSAPP_URL = 'https://wa.me/584243409622?text=%C2%A1Hola!%20Qu%C3%A9%20gusto%20saludarte%2C%20%C2%A1Qu%C3%A9%20Brutal!%20Estoy%20interesado%20en%20hacer%20un%20pedido%20y%20me%20gustar%C3%ADa%20consultar%20disponibilidad%20y%20precios.%20%C2%A1Muchas%20gracias!';
 
-      if (customMessage) {
-        return `https://wa.me/${targetPhone}?text=${encodeURIComponent(customMessage)}`;
-      }
-
-      const priceInfo = product.priceUSD
-        ? ` ($${product.priceUSD.toFixed(2)})`
-        : '';
-      const presentationInfo = product.dimensions
-        ? ` [${product.dimensions} — ${product.yieldText}]`
-        : '';
-
-      const message = `Hola, ¡Qué Brutal! Estoy interesado en el producto *${product.name}*${priceInfo}${presentationInfo}. Me gustaría conocer su disponibilidad y condiciones de pedido.`;
-      return `https://wa.me/${targetPhone}?text=${encodeURIComponent(message)}`;
-    };
+    const buildWhatsAppUrl = () => OFFICIAL_WHATSAPP_URL;
 
     const formatUSD = (price, fallbackLabel = 'Consultar') => {
       if (typeof price === 'number' && !isNaN(price)) {
@@ -1412,7 +1396,7 @@
               {/* Acción Desktop / Botón Menú Móvil */}
               <div className="flex items-center gap-2 shrink-0">
                 <a
-                  href={`https://wa.me/${BRAND_CONFIG.contacts.primary.waNumber}?text=${encodeURIComponent('Hola, ¡Qué Brutal! Me gustaría realizar una consulta sobre el catálogo.')}`}
+                  href={OFFICIAL_WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-qb-red hover:bg-[#d92110] text-white text-sm font-bold transition-colors whitespace-nowrap"
@@ -1482,7 +1466,7 @@
                 </button>
                 <div className="pt-2 mt-2 border-t border-white/10 flex flex-col gap-2">
                   <a
-                    href={`https://wa.me/${BRAND_CONFIG.contacts.primary.waNumber}?text=${encodeURIComponent('Hola, ¡Qué Brutal! Me gustaría realizar una consulta sobre el catálogo.')}`}
+                    href={OFFICIAL_WHATSAPP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full text-center px-4 py-2.5 rounded-lg bg-qb-red hover:bg-[#d92110] text-white text-sm font-bold transition-colors"
@@ -2444,7 +2428,7 @@
                   <p className="flex flex-wrap items-center gap-x-2">
                     <span className="text-gray-400">WhatsApp pedidos:</span>
                     <a
-                      href={`https://wa.me/${BRAND_CONFIG.contacts.primary.waNumber}`}
+                      href={OFFICIAL_WHATSAPP_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-white font-mono font-bold hover:text-qb-amber transition-colors py-0.5"
@@ -2562,7 +2546,7 @@
             </button>
 
             <a
-              href={`https://wa.me/${BRAND_CONFIG.contacts.primary.waNumber}?text=${encodeURIComponent('Hola ¡Qué Brutal! Me gustaría consultar el catálogo y hacer un pedido.')}`}
+              href={OFFICIAL_WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 min-h-[50px] py-1 flex flex-col items-center justify-center gap-1 text-[10px] font-bold text-[#f87171] active:text-white transition-colors"
