@@ -1085,45 +1085,202 @@
     }
 
     /* ==========================================================================
-       10. SECCIÓN INSTITUCIONAL: ¿QUIÉNES SOMOS?
+       10. SECCIÓN INSTITUCIONAL: ¿QUIÉNES SOMOS? (MOBILE-FIRST NATIVA)
        ========================================================================== */
     function AboutSection({ onBackToCover, onExploreCatalog }) {
-      return (
-        <section className="max-w-6xl mx-auto px-2 sm:px-6 py-6 sm:py-10 space-y-6">
-          {/* Póster Oficial Completo */}
-          <div className="rounded-3xl overflow-hidden border border-qb-orange/30 shadow-2xl editorial-glow bg-[#080b0f]">
-            <img
-              src="QUIÉNES SOMOS.jpg?v=11"
-              alt="¿Quiénes Somos? — ¡Qué Brutal! Masa Viva, Fuego Real, Sabor Brutal"
-              className="w-full h-auto block object-contain"
-            />
-          </div>
+      const storyIcons = [
+        (
+          <svg className="w-6 h-6 text-[#f37324]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+            <path d="M12 16.5c-1.8-1.2-2.8-2.2-2.8-3.4a1.5 1.5 0 0 1 2.8-.7 1.5 1.5 0 0 1 2.8.7c0 1.2-1 2.2-2.8 3.4z" />
+          </svg>
+        ),
+        (
+          <svg className="w-6 h-6 text-[#f37324]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 2L3 20l18-7L12 2z" />
+            <path d="M5.5 18.8a11 11 0 0 0 13-5.2" />
+            <circle cx="10.5" cy="11.5" r="1" />
+            <circle cx="13.5" cy="14" r="1" />
+            <circle cx="9.5" cy="15.2" r="0.8" />
+          </svg>
+        ),
+        (
+          <svg className="w-6 h-6 text-[#f37324]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="9" cy="8" r="2.75" />
+            <circle cx="16" cy="9" r="2.25" />
+            <path d="M3.5 19.5a5.5 5.5 0 0 1 11 0" />
+            <path d="M14.5 19.5a4 4 0 0 1 6-3.4" />
+          </svg>
+        ),
+        (
+          <svg className="w-6 h-6 text-[#f37324]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 20.5S4 15.6 4 9.6A4.6 4.6 0 0 1 12 6.5a4.6 4.6 0 0 1 8 3.1c0 6-8 10.9-8 10.9z" />
+          </svg>
+        )
+      ];
 
-          {/* Botones de Navegación Interactiva */}
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <button
-              onClick={onBackToCover}
-              className="px-6 py-3 rounded-full font-extrabold text-sm text-white flex items-center justify-center gap-2 shadow-lg transition-transform hover:scale-105 active:scale-95"
-              style={{ background: 'linear-gradient(90deg, #c0190a, #f37324)' }}
-            >
-              ← VOLVER A PORTADA
-            </button>
-            <button
-              onClick={onExploreCatalog}
-              className="px-6 py-3 rounded-full bg-qb-surface hover:bg-qb-border border border-qb-border font-bold text-sm text-white flex items-center justify-center gap-2 transition-transform hover:scale-105 active:scale-95"
-            >
-              Ver Catálogo 🍕
-            </button>
-            <a
-              href={BRAND_CONFIG.webOficialUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-5 py-3 rounded-full text-xs sm:text-sm font-bold text-gray-200 flex items-center justify-center gap-2 transition-colors hover:border-emerald-400"
-              style={{ background: 'rgba(16, 22, 32, 0.9)', border: '1px solid rgba(52, 211, 153, 0.4)' }}
-            >
-              <span className="text-emerald-400">●</span>
-              Ecosistema Gastronómico: Ir a Página Web Chef Yorman ↗
-            </a>
+      const pillarIcons = [
+        (
+          <svg className="w-4 h-4 text-[#f37324] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 22c4-2.5 6-5.5 6-9.5 0-3-1.5-5.5-3.5-7.5-.5 2-1.5 3-2.5 3.5.5-3-1-5.5-3-6.5.5 3-3 6-3 10.5 0 4 2 7 6 9.5z" />
+          </svg>
+        ),
+        (
+          <svg className="w-4 h-4 text-[#f37324] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+          </svg>
+        ),
+        (
+          <svg className="w-4 h-4 text-[#f37324] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+        )
+      ];
+
+      return (
+        <section className="relative editorial-bg overflow-x-clip">
+          <div className="embers-layer" aria-hidden="true" />
+
+          <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-12 sm:pt-12 sm:pb-16">
+            {/* 1. Encabezado centrado */}
+            <header className="text-center mb-7 sm:mb-9">
+              <div className="flex justify-center mb-2">
+                <div
+                  className="relative w-32 sm:w-36 overflow-hidden"
+                  style={{ aspectRatio: '2352 / 2305', filter: 'drop-shadow(0 6px 24px rgba(243, 115, 36, 0.28))' }}
+                >
+                  <img
+                    src="Logo qué brutal 4 png.png"
+                    alt="¡QUÉ BRUTAL!"
+                    className="absolute max-w-none"
+                    style={{ width: '122.41%', left: '-11.27%', top: '-4.86%' }}
+                  />
+                </div>
+              </div>
+
+              <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-qb-gold/90">
+                EL SABOR QUE TE DEJA SIN PALABRAS
+              </p>
+
+              <h1 className="font-display text-3xl sm:text-5xl font-black italic tracking-tight mt-4 leading-none">
+                <span className="text-white">¿QUIÉNES </span>
+                <span className="text-[#f37324]">SOMOS?</span>
+              </h1>
+
+              <p className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.16em] text-[#f37324] mt-2.5">
+                UNA HISTORIA QUE COMENZÓ EN CASA
+              </p>
+            </header>
+
+            {/* 2. Fotografía protagonista limpia (sin textos encimados) */}
+            <div className="rounded-2xl overflow-hidden border border-[#f37324]/45 shadow-[0_14px_40px_rgba(0,0,0,0.65)] bg-black mb-8 sm:mb-10">
+              <div className="aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden">
+                <SmartImage
+                  localSrc="assets/pizzas/brutal-napolitana.jpg"
+                  fallbackSrc={null}
+                  alt="Pizza napolitana artesanal ¡Qué Brutal!"
+                  className="w-full h-full object-cover object-[50%_52%]"
+                />
+              </div>
+            </div>
+
+            {/* 3. Narrativa vertical en 4 bloques con iconos lineales cálidos */}
+            <div className="space-y-5 sm:space-y-6 mb-9 sm:mb-11">
+              {ABOUT_DATA.blocks.map((block, idx) => (
+                <div key={block.id} className="flex items-start gap-4 sm:gap-5">
+                  <div className="w-10 h-10 rounded-xl bg-[#f37324]/10 border border-[#f37324]/25 flex items-center justify-center shrink-0 mt-0.5">
+                    {storyIcons[idx]}
+                  </div>
+                  <p className="text-sm sm:text-base leading-relaxed text-gray-100">
+                    {block.text}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            {/* 4. Cintillo de 3 pilares (SABOR, TÉCNICA, IDENTIDAD) */}
+            <div className="rounded-2xl bg-[#111418]/90 border border-white/10 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/10 mb-9 sm:mb-11 overflow-hidden">
+              {ABOUT_DATA.pillars.map((pillar, idx) => (
+                <div key={pillar.title} className="p-4 sm:p-5 text-center flex flex-col items-center justify-center">
+                  <div className="flex items-center justify-center gap-1.5 mb-1.5">
+                    {pillarIcons[idx]}
+                    <span className="text-xs sm:text-sm font-black uppercase tracking-[0.14em] text-[#f37324]">
+                      {pillar.title}
+                    </span>
+                  </div>
+                  <p className="text-xs text-gray-300 leading-snug max-w-[200px]">
+                    {pillar.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            {/* 5. Cierre con firma institucional oficial */}
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-5 py-5 border-t border-white/10 mb-7">
+              <div className="flex items-center gap-3">
+                <div
+                  className="relative w-40 sm:w-44 overflow-hidden shrink-0"
+                  style={{ aspectRatio: '2983 / 1237' }}
+                >
+                  <img
+                    src="/Logo%20Yor%20PNG%20Para%20fondo%20oscuro%203.png"
+                    alt="Yorman Trabasilo · Chef Instructor"
+                    className="absolute max-w-none"
+                    style={{ width: '110.63%', left: '-5.33%', top: '-41.71%' }}
+                  />
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2.5">
+                <div
+                  className="relative w-12 sm:w-14 overflow-hidden shrink-0"
+                  style={{ aspectRatio: '2352 / 2305' }}
+                >
+                  <img
+                    src="Logo qué brutal 4 png.png"
+                    alt="¡QUÉ BRUTAL!"
+                    className="absolute max-w-none"
+                    style={{ width: '122.41%', left: '-11.27%', top: '-4.86%' }}
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* 6. Botones de acción */}
+            <div className="space-y-3">
+              <button
+                type="button"
+                onClick={onBackToCover}
+                className="w-full min-h-[50px] px-6 py-3.5 rounded-xl bg-[#f37324] hover:bg-[#e0651a] active:scale-[0.99] font-extrabold text-sm text-white flex items-center justify-center gap-2 shadow-lg transition-all uppercase tracking-wider"
+              >
+                <span aria-hidden="true">←</span>
+                <span>VOLVER A PORTADA</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onExploreCatalog}
+                className="w-full min-h-[50px] px-6 py-3.5 rounded-xl bg-[#16191e] hover:bg-[#1e232a] active:scale-[0.99] border border-[#f37324]/40 font-bold text-sm text-white flex items-center justify-center gap-2 transition-all"
+              >
+                <span>Ver Catálogo 🍕</span>
+              </button>
+
+              <div className="pt-1 flex justify-center">
+                <a
+                  href={BRAND_CONFIG.webOficialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-[11px] sm:text-xs font-semibold text-gray-200 transition-colors hover:border-emerald-400 text-center"
+                  style={{ background: 'rgba(16, 22, 32, 0.9)', border: '1px solid rgba(52, 211, 153, 0.4)' }}
+                >
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" aria-hidden="true" />
+                  <span>Ecosistema Gastronómico: Ir a Página Web Chef Yorman ↗</span>
+                </a>
+              </div>
+            </div>
           </div>
         </section>
       );
