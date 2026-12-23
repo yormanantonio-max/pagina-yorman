@@ -1821,6 +1821,17 @@
                 </button>
 
                 <button
+                  onClick={() => navigateTo('desayunos')}
+                  className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap ${
+                    activeView === 'desayunos'
+                      ? 'text-qb-gold bg-white/[0.06]'
+                      : 'text-gray-300 hover:text-white hover:bg-white/[0.04]'
+                  }`}
+                >
+                  Desayunos
+                </button>
+
+                <button
                   onClick={() => navigateTo('quienes-somos')}
                   className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap ${
                     activeView === 'quienes-somos'
@@ -1894,6 +1905,14 @@
                   }`}
                 >
                   Especial Tradicional (Carta)
+                </button>
+                <button
+                  onClick={() => navigateTo('desayunos')}
+                  className={`w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
+                    activeView === 'desayunos' ? 'bg-white/10 text-qb-gold' : 'text-gray-200 hover:bg-white/5'
+                  }`}
+                >
+                  Desayunos &amp; Sabores Criollos
                 </button>
                 <button
                   onClick={() => navigateTo('quienes-somos')}
@@ -2175,37 +2194,58 @@
                   </article>
                 )}
 
-                {/* DESAYUNOS & SABORES CRIOLLOS (Sección principal debajo de Especial Tradicional) */}
-                <section id="desayunos-criollos" aria-labelledby="desayunos-criollos-heading" className="mt-12 sm:mt-16 pt-10 border-t border-white/10">
-                  <div className="mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                    <div>
-                      <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-qb-gold">
-                        Tradición Venezolana
-                      </span>
-                      <h2
-                        id="desayunos-criollos-heading"
-                        className="font-display text-2xl sm:text-3xl md:text-4xl font-black text-white mt-1.5 tracking-tight"
-                      >
-                        ☕ DESAYUNOS &amp; SABORES CRIOLLOS
-                      </h2>
-                      <p className="text-sm sm:text-base text-gray-300 mt-1.5 max-w-2xl leading-relaxed">
-                        Empanadas, hallaquitas, chicharrón, café, jugos y tortas tradicionales con el sabor genuino de nuestra cocina.
-                      </p>
-                    </div>
-                    <span className="inline-flex self-start sm:self-auto px-3 py-1.5 rounded-lg bg-[#111418] border border-qb-gold/30 text-[11px] font-mono font-semibold text-qb-amber shrink-0">
-                      {permanentDesayunos.length} opciones
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-                    {permanentDesayunos.map((item) => (
-                      <ProductCard
-                        key={item.id}
-                        product={item}
-                        onSelect={openProduct}
+                {/* DESAYUNOS & SABORES CRIOLLOS — Acceso principal independiente debajo de Especial Tradicional */}
+                <section id="desayunos-criollos" aria-labelledby="desayunos-criollos-heading" className="mt-6 sm:mt-8">
+                  <article
+                    onClick={() => navigateTo('desayunos')}
+                    className="group rounded-2xl overflow-hidden bg-[#111418] border border-qb-gold/30 hover:border-qb-gold/65 transition-colors grid grid-cols-1 md:grid-cols-12 cursor-pointer shadow-xl"
+                  >
+                    {/* Imagen real existente de la línea (Tortas) */}
+                    <div className="relative h-52 sm:h-60 md:h-auto md:min-h-[220px] md:col-span-5 bg-black overflow-hidden">
+                      <SmartImage
+                        localSrc="torta de piña venezolana.jpg"
+                        fallbackSrc={null}
+                        alt="Desayunos y sabores criollos ¡Qué Brutal!"
+                        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
                       />
-                    ))}
-                  </div>
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#111418] via-black/15 to-transparent md:bg-gradient-to-r md:from-transparent md:via-transparent md:to-[#111418]/90" />
+                    </div>
+
+                    {/* Contenido editorial limpio */}
+                    <div className="p-6 sm:p-7 md:col-span-7 flex flex-col justify-between">
+                      <div>
+                        <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-qb-gold">
+                          Tradición Venezolana
+                        </span>
+                        <h2
+                          id="desayunos-criollos-heading"
+                          className="font-display text-2xl sm:text-3xl font-black text-white mt-1.5 tracking-tight"
+                        >
+                          ☕ DESAYUNOS &amp; SABORES CRIOLLOS
+                        </h2>
+                        <p className="text-sm sm:text-base text-gray-300 mt-2 leading-relaxed">
+                          Empanadas, hallaquitas, chicharrón, café, jugos y tortas tradicionales con el sabor genuino de nuestra cocina.
+                        </p>
+                      </div>
+
+                      <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            navigateTo('desayunos');
+                          }}
+                          className="w-full sm:w-auto min-h-[48px] px-7 py-3.5 rounded-xl bg-qb-red hover:bg-[#d92110] active:scale-[0.99] text-white font-bold text-xs sm:text-sm uppercase tracking-[0.12em] transition-all flex items-center justify-center gap-2"
+                        >
+                          <span>EXPLORAR DESAYUNOS</span>
+                          <span aria-hidden="true">→</span>
+                        </button>
+                        <span className="text-[11px] font-mono font-semibold text-qb-amber sm:ml-1">
+                          {permanentDesayunos.length} opciones disponibles
+                        </span>
+                      </div>
+                    </div>
+                  </article>
                 </section>
 
                 {/* BLOQUE 4 — SELLOS DE IDENTIDAD (discretos, sin tarjetas pesadas) */}
@@ -2829,6 +2869,65 @@
                     </div>
                   </section>
                 )}
+              </div>
+            </main>
+          )}
+
+          {/* ====================================================================
+              VISTA 3B: CATÁLOGO DESAYUNOS & SABORES CRIOLLOS
+              ==================================================================== */}
+          {activeView === 'desayunos' && (
+            <main className="flex-1">
+              <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-16 sm:pt-8">
+                {/* Navegación superior limpia */}
+                <div className="flex items-center justify-between gap-3 mb-5 sm:mb-7">
+                  <button
+                    type="button"
+                    onClick={() => navigateTo('portada')}
+                    className="px-3.5 py-2 rounded-xl bg-[#111418] hover:bg-qb-surface border border-white/10 text-xs font-semibold text-gray-200 flex items-center gap-1.5 transition-colors"
+                  >
+                    <span aria-hidden="true">←</span>
+                    <span>Volver a Portada</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => navigateTo('catalogo', 'pizzas')}
+                    className="px-3.5 py-2 rounded-xl bg-qb-orange/15 hover:bg-qb-orange/25 border border-qb-orange/35 text-xs font-bold text-qb-amber flex items-center gap-1.5 transition-colors"
+                  >
+                    <span>Especial Tradicional</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+
+                {/* Encabezado compacto de Desayunos & Sabores Criollos */}
+                <div className="mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-qb-gold">
+                      Tradición Venezolana
+                    </span>
+                    <h1 className="font-display text-2xl sm:text-4xl font-black text-white mt-1 tracking-tight">
+                      ☕ Desayunos &amp; Sabores Criollos
+                    </h1>
+                    <p className="text-xs sm:text-sm text-gray-400 mt-1 max-w-2xl">
+                      Empanadas, hallaquitas, chicharrón, café, jugos y tortas tradicionales con el sabor genuino de nuestra cocina.
+                    </p>
+                  </div>
+                  <span className="inline-flex self-start sm:self-auto px-3 py-1.5 rounded-lg bg-[#111418] border border-qb-gold/30 text-[11px] font-mono font-semibold text-qb-amber shrink-0">
+                    {permanentDesayunos.length} opciones
+                  </span>
+                </div>
+
+                {/* Catálogo exclusivo de Desayunos (9 productos, sin artículos navideños) */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                  {permanentDesayunos.map((item) => (
+                    <ProductCard
+                      key={item.id}
+                      product={item}
+                      onSelect={openProduct}
+                    />
+                  ))}
+                </div>
               </div>
             </main>
           )}
