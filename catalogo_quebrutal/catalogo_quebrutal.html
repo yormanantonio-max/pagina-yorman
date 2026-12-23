@@ -107,7 +107,7 @@
   <div id="root"></div>
 
   <script type="text/babel">
-    const { useState, useMemo, useEffect } = React;
+    const { useState, useMemo, useEffect, useCallback, useRef } = React;
 
     /* ==========================================================================
        1. CONFIGURACIÓN CENTRALIZADA DE MARCA Y CANALES COMERCIALES
@@ -846,23 +846,35 @@
        9. FICHA AMPLIADA DE PRODUCTO — MODAL ADAPTATIVO (SECCIÓN 5.2)
        ========================================================================== */
     function ProductDetailModal({ product, onClose }) {
-      if (!product) return null;
+      const isOpen = Boolean(product);
+      const onCloseRef = useRef(onClose);
 
-      // Cerrar con Escape y bloquear scroll del fondo conforme a Modern Web Guidance
       useEffect(() => {
+        onCloseRef.current = onClose;
+      }, [onClose]);
+
+      // Cerrar con Escape y bloquear scroll del fondo sin romper las Reglas de Hooks
+      useEffect(() => {
+        if (!isOpen) return;
+
         const originalOverflow = document.body.style.overflow;
+        const safeRestoreOverflow = originalOverflow === 'hidden' ? '' : originalOverflow;
         document.body.style.overflow = 'hidden';
 
         const handleKeyDown = (e) => {
-          if (e.key === 'Escape') onClose();
+          if (e.key === 'Escape' && onCloseRef.current) {
+            onCloseRef.current();
+          }
         };
         window.addEventListener('keydown', handleKeyDown);
 
         return () => {
-          document.body.style.overflow = originalOverflow;
+          document.body.style.overflow = safeRestoreOverflow;
           window.removeEventListener('keydown', handleKeyDown);
         };
-      }, [onClose]);
+      }, [isOpen]);
+
+      if (!product) return null;
 
       return (
         <div
@@ -879,7 +891,7 @@
             {/* Tirador táctil visual para teléfonos móviles */}
             <div className="sm:hidden w-12 h-1.5 bg-gray-500/60 rounded-full mx-auto mt-3 mb-1 shrink-0" />
             {/* A. Fotografía Protagonista */}
-            <div className="relative h-64 sm:h-80 w-full bg-qb-carbon">
+            <div className="relative h-64 sm:h-80 w-full bg-qb-carbon shrink-0">
               <SmartImage
                 localSrc={product.localImage}
                 fallbackSrc={product.image}
@@ -890,9 +902,10 @@
               <div className="absolute inset-0 bg-gradient-to-t from-qb-graphite via-black/40 to-black/20" />
 
               <button
+                type="button"
                 onClick={onClose}
                 aria-label="Cerrar ficha"
-                className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/75 hover:bg-qb-red text-white font-bold flex items-center justify-center border border-white/20 transition-colors"
+                className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/75 hover:bg-qb-red text-white font-bold flex items-center justify-center border border-white/20 transition-colors"
               >
                 ✕
               </button>
@@ -1152,6 +1165,67 @@
       // Producto seleccionado para la Ficha Ampliada (Modal)
       const [activeProduct, setActiveProduct] = useState(null);
 
+      // Control seguro de scroll e historial para el botón Atrás de Android y navegador
+      const lastScrollYRef = useRef(0);
+      const modalHistoryPushedRef = useRef(false);
+      const ignoreNextPopRef = useRef(false);
+
+      const restoreCatalogScroll = useCallback(() => {
+        const targetY = lastScrollYRef.current;
+        requestAnimationFrame(() => {
+          window.scrollTo({ top: targetY, behavior: 'auto' });
+        });
+      }, []);
+
+      const openProduct = useCallback((product) => {
+        if (!product) return;
+        lastScrollYRef.current = window.scrollY || window.pageYOffset || 0;
+        setActiveProduct(product);
+        try {
+          if (!modalHistoryPushedRef.current) {
+            window.history.pushState({ qbModal: product.id }, '', window.location.href);
+            modalHistoryPushedRef.current = true;
+          } else {
+            window.history.replaceState({ qbModal: product.id }, '', window.location.href);
+          }
+        } catch (err) {
+          // Entornos restringidos sin history API
+        }
+      }, []);
+
+      const closeProduct = useCallback(() => {
+        setActiveProduct(null);
+        document.body.style.overflow = '';
+        if (modalHistoryPushedRef.current) {
+          modalHistoryPushedRef.current = false;
+          ignoreNextPopRef.current = true;
+          try {
+            window.history.back();
+          } catch (err) {
+            ignoreNextPopRef.current = false;
+          }
+        }
+        restoreCatalogScroll();
+      }, [restoreCatalogScroll]);
+
+      useEffect(() => {
+        const handlePopState = () => {
+          if (ignoreNextPopRef.current) {
+            ignoreNextPopRef.current = false;
+            return;
+          }
+          if (modalHistoryPushedRef.current || activeProduct) {
+            modalHistoryPushedRef.current = false;
+            setActiveProduct(null);
+            document.body.style.overflow = '';
+            restoreCatalogScroll();
+          }
+        };
+
+        window.addEventListener('popstate', handlePopState);
+        return () => window.removeEventListener('popstate', handlePopState);
+      }, [activeProduct, restoreCatalogScroll]);
+
       // Menú desplegable móvil en barra superior (evita textos cortados)
       const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -1201,6 +1275,11 @@
       const totalDisplayedCount = displayedPizzas.length + displayedPastichos.length + displayedPaellas.length;
 
       const navigateTo = (view, category = 'pizzas') => {
+        if (activeProduct) {
+          setActiveProduct(null);
+          document.body.style.overflow = '';
+          modalHistoryPushedRef.current = false;
+        }
         setActiveView(view);
         setSelectedCategory(view === 'catalogo' && category === 'all' ? 'pizzas' : category);
         if (view !== 'catalogo') {
@@ -1809,7 +1888,7 @@
                         {/* Fotografía protagonista limpia (sin etiquetas sobre el centro del plato) */}
                         <button
                           type="button"
-                          onClick={() => setActiveProduct(product)}
+                          onClick={() => openProduct(product)}
                           className="relative aspect-[16/10] w-full bg-black overflow-hidden block text-left"
                           aria-label={`Ver detalles de ${product.name}`}
                         >
@@ -1890,7 +1969,7 @@
                         </a>
                         <button
                           type="button"
-                          onClick={() => setActiveProduct(product)}
+                          onClick={() => openProduct(product)}
                           className="min-h-[46px] px-4 py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/15 text-xs font-bold text-gray-200 transition-colors shrink-0"
                         >
                           Ver ficha
@@ -2146,7 +2225,7 @@
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                               {displayedPizzas.map((pizza) => (
-                                <ProductCard key={pizza.id} product={pizza} onSelect={setActiveProduct} />
+                                <ProductCard key={pizza.id} product={pizza} onSelect={openProduct} />
                               ))}
                             </div>
                           </section>
@@ -2162,7 +2241,7 @@
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
                               {displayedPastichos.map((item) => (
-                                <ProductCard key={item.id} product={item} onSelect={setActiveProduct} />
+                                <ProductCard key={item.id} product={item} onSelect={openProduct} />
                               ))}
                             </div>
                           </section>
@@ -2178,7 +2257,7 @@
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
                               {displayedPaellas.map((item) => (
-                                <ProductCard key={item.id} product={item} onSelect={setActiveProduct} />
+                                <ProductCard key={item.id} product={item} onSelect={openProduct} />
                               ))}
                             </div>
                           </section>
@@ -2252,7 +2331,7 @@
                           <ProductCard
                             key={pizza.id}
                             product={pizza}
-                            onSelect={setActiveProduct}
+                            onSelect={openProduct}
                           />
                         ))}
                       </div>
@@ -2264,7 +2343,7 @@
                           <ProductCard
                             key={item.id}
                             product={item}
-                            onSelect={setActiveProduct}
+                            onSelect={openProduct}
                           />
                         ))}
                       </div>
@@ -2276,7 +2355,7 @@
                           <ProductCard
                             key={item.id}
                             product={item}
-                            onSelect={setActiveProduct}
+                            onSelect={openProduct}
                           />
                         ))}
                       </div>
@@ -2337,7 +2416,7 @@
               ==================================================================== */}
           <ProductDetailModal
             product={activeProduct}
-            onClose={() => setActiveProduct(null)}
+            onClose={closeProduct}
           />
 
           {/* ====================================================================
