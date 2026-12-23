@@ -171,8 +171,6 @@
       {
         id: 'nav-hallaca-venezolana',
         name: 'Hallaca Venezolana',
-        catalogLine: 'desayunos',
-        catalogOrder: 5,
         subtitle: 'Tradición decembrina envuelta en hoja de plátano',
         section: 'navidad',
         category: 'navidad',
@@ -234,8 +232,6 @@
       {
         id: 'nav-asado-negro',
         name: 'Asado Negro',
-        catalogLine: 'cocina',
-        catalogOrder: 3,
         subtitle: 'Cocción lenta en reducción oscura de papelón y especias',
         section: 'navidad',
         category: 'navidad',
@@ -269,8 +265,6 @@
       {
         id: 'nav-pollo-enrollado',
         name: 'Pollo Enrollado Navideño',
-        catalogLine: 'cocina',
-        catalogOrder: 4,
         subtitle: 'Relleno festivo horneado en su punto exacto de jugosidad',
         section: 'navidad',
         category: 'navidad',
@@ -1685,7 +1679,7 @@
         []
       );
 
-      // Catálogo unificado por las 3 líneas comerciales (sin duplicar objetos en CATALOG_DATA)
+      // Especial Tradicional (solo 2 apartados: Pizzas y Cocina)
       const permanentPizzas = useMemo(
         () => CATALOG_DATA.filter((p) => p.published && p.section === 'catalogo' && p.category === 'pizzas').sort((a, b) => a.order - b.order),
         []
@@ -1696,12 +1690,13 @@
         []
       );
 
+      // Desayunos & Sabores Criollos (sección principal en portada, sin productos de Cocina Navideña)
       const permanentDesayunos = useMemo(
-        () => CATALOG_DATA.filter((p) => p.published && p.catalogLine === 'desayunos').sort((a, b) => (a.catalogOrder || a.order) - (b.catalogOrder || b.order)),
+        () => CATALOG_DATA.filter((p) => p.published && p.catalogLine === 'desayunos' && p.section !== 'navidad').sort((a, b) => (a.catalogOrder || a.order) - (b.catalogOrder || b.order)),
         []
       );
 
-      // Función de filtrado dinámico por búsqueda
+      // Función de filtrado dinámico por búsqueda dentro de Especial Tradicional
       const matchSearch = (item) => {
         if (!searchQuery.trim()) return true;
         const q = searchQuery.toLowerCase().trim();
@@ -1714,8 +1709,7 @@
 
       const displayedPizzas = useMemo(() => permanentPizzas.filter(matchSearch), [permanentPizzas, searchQuery]);
       const displayedCocina = useMemo(() => permanentCocina.filter(matchSearch), [permanentCocina, searchQuery]);
-      const displayedDesayunos = useMemo(() => permanentDesayunos.filter(matchSearch), [permanentDesayunos, searchQuery]);
-      const totalDisplayedCount = displayedPizzas.length + displayedCocina.length + displayedDesayunos.length;
+      const totalDisplayedCount = displayedPizzas.length + displayedCocina.length;
 
       const navigateTo = (view, category = 'pizzas') => {
         if (activeProduct) {
@@ -1725,7 +1719,7 @@
         }
         let nextCat = category;
         if (view === 'catalogo') {
-          if (category === 'all') nextCat = 'pizzas';
+          if (category === 'all' || category === 'desayunos') nextCat = 'pizzas';
           else if (category === 'pastichos' || category === 'paellas') nextCat = 'cocina';
         }
         setActiveView(view);
@@ -1737,7 +1731,7 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       };
 
-      // Definición estructurada de las 3 líneas gastronómicas principales de ¡Qué Brutal!
+      // Definición estructurada de los 2 apartados internos de Especial Tradicional
       const traditionalCategories = [
         {
           id: 'pizzas',
@@ -1745,7 +1739,7 @@
           icon: '🍕',
           shortLabel: 'Pizzas',
           title: 'Pizzas',
-          eyebrow: 'Línea 01 · Masa Biga 24h',
+          eyebrow: 'Apartado 01 · Masa Biga 24h',
           description: 'Toda nuestra línea de pizzas napolitanas artesanales con fermentación Biga madurada durante 24 horas y versión Mini Pizzas para eventos.',
           meta: '33 CM · 8 Porciones · Mini Pizzas',
           localImage: 'assets/pizzas/brutal-bacon.jpg',
@@ -1761,10 +1755,10 @@
           code: '02',
           icon: '🍽️',
           shortLabel: 'Cocina',
-          title: 'Cocina & Especialidades',
-          eyebrow: 'Línea 02 · Platos de Autor',
-          description: 'Pastichos y lasañas artesanales, paellas de celebración, asado negro y pollo enrollado navideño preparados con técnica de autor.',
-          meta: 'Platos especiales · Bajo pedido y por encargo',
+          title: 'Cocina',
+          eyebrow: 'Apartado 02 · Platos de Autor',
+          description: 'Pastichos y lasañas artesanales y paellas de celebración preparados con técnica de autor.',
+          meta: 'Platos de cocina · Bajo pedido y por encargo',
           localImage: 'assets/pizzas/pastichos-banner.jpg',
           fallbackImage: null,
           origin: '50% 60%',
@@ -1772,23 +1766,6 @@
           accent: 'red',
           count: permanentCocina.length,
           displayedCount: displayedCocina.length
-        },
-        {
-          id: 'desayunos',
-          code: '03',
-          icon: '☕',
-          shortLabel: 'Desayunos',
-          title: 'Desayunos & Sabores Criollos',
-          eyebrow: 'Línea 03 · Tradición Venezolana',
-          description: 'Empanadas, hallaquitas, hallacas, chicharrón, café, jugos y tortas tradicionales con el sabor genuino de nuestra cocina.',
-          meta: 'Sabores criollos · Consulta disponibilidad',
-          localImage: 'assets/navidad/hallaca-venezolana.jpg',
-          fallbackImage: null,
-          origin: '50% 55%',
-          noZoom: true,
-          accent: 'gold',
-          count: permanentDesayunos.length,
-          displayedCount: displayedDesayunos.length
         }
       ];
 
@@ -2198,6 +2175,39 @@
                   </article>
                 )}
 
+                {/* DESAYUNOS & SABORES CRIOLLOS (Sección principal debajo de Especial Tradicional) */}
+                <section id="desayunos-criollos" aria-labelledby="desayunos-criollos-heading" className="mt-12 sm:mt-16 pt-10 border-t border-white/10">
+                  <div className="mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                    <div>
+                      <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-qb-gold">
+                        Tradición Venezolana
+                      </span>
+                      <h2
+                        id="desayunos-criollos-heading"
+                        className="font-display text-2xl sm:text-3xl md:text-4xl font-black text-white mt-1.5 tracking-tight"
+                      >
+                        ☕ DESAYUNOS &amp; SABORES CRIOLLOS
+                      </h2>
+                      <p className="text-sm sm:text-base text-gray-300 mt-1.5 max-w-2xl leading-relaxed">
+                        Empanadas, hallaquitas, chicharrón, café, jugos y tortas tradicionales con el sabor genuino de nuestra cocina.
+                      </p>
+                    </div>
+                    <span className="inline-flex self-start sm:self-auto px-3 py-1.5 rounded-lg bg-[#111418] border border-qb-gold/30 text-[11px] font-mono font-semibold text-qb-amber shrink-0">
+                      {permanentDesayunos.length} opciones
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                    {permanentDesayunos.map((item) => (
+                      <ProductCard
+                        key={item.id}
+                        product={item}
+                        onSelect={openProduct}
+                      />
+                    ))}
+                  </div>
+                </section>
+
                 {/* BLOQUE 4 — SELLOS DE IDENTIDAD (discretos, sin tarjetas pesadas) */}
                 <div className="mt-10 sm:mt-14 py-6 border-y border-white/10 grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-5">
                   <div className="flex items-center gap-3 min-w-0">
@@ -2485,20 +2495,20 @@
                   )}
                 </div>
 
-                {/* Encabezado compacto del Catálogo ¡Qué Brutal! */}
+                {/* Encabezado compacto de Especial Tradicional */}
                 <div className="mb-5 sm:mb-6">
                   <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-qb-orange">
-                    Tres Líneas Gastronómicas
+                    Oferta Permanente
                   </span>
                   <h1 className="font-display text-2xl sm:text-4xl font-black text-white mt-1 tracking-tight">
-                    Catálogo ¡Qué Brutal!
+                    Especial Tradicional
                   </h1>
                   <p className="text-xs sm:text-sm text-gray-400 mt-1">
-                    Selecciona una línea para explorar sus preparaciones.
+                    Pizzas y Cocina reunidas en un solo lugar.
                   </p>
                 </div>
 
-                {/* Buscador instantáneo (preservado en toda la carta) */}
+                {/* Buscador instantáneo dentro de Especial Tradicional */}
                 <div className="relative max-w-xl mb-5">
                   <svg
                     className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -2517,7 +2527,7 @@
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Buscar pizza, pasticho, paella, empanada, café..."
+                    placeholder="Buscar pizza, pasticho, paella o ingrediente..."
                     className="w-full pl-10 pr-10 py-3 rounded-xl bg-[#111418] border border-white/15 focus:border-qb-orange focus:outline-none text-xs sm:text-sm text-qb-warmWhite placeholder-gray-400 transition-colors"
                   />
                   {searchQuery && (
@@ -2532,11 +2542,11 @@
                   )}
                 </div>
 
-                {/* Selector visual elegante de 3 categorías independientes */}
+                {/* Selector visual elegante de 2 apartados internos: Pizzas y Cocina */}
                 <div
                   role="tablist"
-                  aria-label="Categorías de la Carta Tradicional"
-                  className="grid grid-cols-3 gap-2 sm:gap-3.5 mb-7 sm:mb-9"
+                  aria-label="Apartados de Especial Tradicional"
+                  className="grid grid-cols-2 gap-3 sm:gap-4 mb-7 sm:mb-9 max-w-3xl"
                 >
                   {traditionalCategories.map((cat) => {
                     const isSelected = !isSearching && selectedCategory === cat.id;
@@ -2686,28 +2696,12 @@
                           <section>
                             <div className="flex items-center justify-between mb-4 border-l-2 border-qb-red pl-3">
                               <h2 className="font-display text-xl sm:text-2xl font-black text-white">
-                                🍽️ Cocina & Especialidades
+                                🍽️ Cocina
                               </h2>
                               <span className="text-xs text-gray-400">{displayedCocina.length}</span>
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
                               {displayedCocina.map((item) => (
-                                <ProductCard key={item.id} product={item} onSelect={openProduct} />
-                              ))}
-                            </div>
-                          </section>
-                        )}
-
-                        {displayedDesayunos.length > 0 && (
-                          <section>
-                            <div className="flex items-center justify-between mb-4 border-l-2 border-qb-gold pl-3">
-                              <h2 className="font-display text-xl sm:text-2xl font-black text-white">
-                                ☕ Desayunos & Sabores Criollos
-                              </h2>
-                              <span className="text-xs text-gray-400">{displayedDesayunos.length}</span>
-                            </div>
-                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                              {displayedDesayunos.map((item) => (
                                 <ProductCard key={item.id} product={item} onSelect={openProduct} />
                               ))}
                             </div>
@@ -2801,24 +2795,12 @@
                       </div>
                     )}
 
-                    {activeCatMeta.id === 'desayunos' && (
-                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-                        {permanentDesayunos.map((item) => (
-                          <ProductCard
-                            key={item.id}
-                            product={item}
-                            onSelect={openProduct}
-                          />
-                        ))}
-                      </div>
-                    )}
-
-                    {/* Cambio rápido a las otras dos categorías al final del recorrido */}
+                    {/* Cambio rápido al otro apartado de Especial Tradicional */}
                     <div className="pt-6 border-t border-white/10">
                       <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-gray-400 block mb-3">
-                        Explorar otra categoría
+                        Explorar otro apartado
                       </span>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="grid grid-cols-1 gap-3 max-w-md">
                         {otherCategories.map((cat) => (
                           <button
                             key={cat.id}
