@@ -2,6 +2,9 @@
   "version": 2,
   "cleanUrls": false,
   "rewrites": [
+    { "source": "/food", "destination": "/food/index.html" },
+    { "source": "/academia", "destination": "/academia/index.html" },
+    { "source": "/chef-en-casa", "destination": "/chef-en-casa/index.html" },
     { "source": "/catalogo", "destination": "/catalogo_quebrutal/index.html" },
     { "source": "/catalogo_quebrutal", "destination": "/catalogo_quebrutal/index.html" },
     { "source": "/quebrutal", "destination": "/catalogo_quebrutal/index.html" }

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Qué Brutal! Academia | Formación y Conocimiento Gastronómico · Unidad 02</title>
+  <meta name="description" content="¡Qué Brutal! Academia — Plataforma de formación y conocimiento gastronómico. Formación Aplicada, Cursos Especializados, Formación Digital y Contenido y Divulgación.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F393;</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              gold: '#c59d5f',
+              goldLight: '#e4c590',
+              goldDark: '#9e7a40',
+              fire: '#e85d04',
+              charcoal: '#0f0f0f',
+              card: '#181818',
+              cardLight: '#222222',
+              cream: '#f9f6f0'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .btn-premium {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.625rem;
+      min-height: 48px;
+      padding: 0.75rem 1.4rem;
+      border-radius: 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+    .btn-premium:active { transform: translateY(1px) scale(0.985); }
+    .btn-premium-gold {
+      background: linear-gradient(135deg, #d7b170 0%, #c59d5f 55%, #b18848 100%);
+      color: #0f0e0d;
+      border: 1px solid rgba(244, 222, 179, 0.45);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 8px 24px -10px rgba(197, 157, 95, 0.55);
+    }
+    .btn-premium-gold:hover {
+      background: linear-gradient(135deg, #e4c590 0%, #cda566 55%, #ba9150 100%);
+      transform: translateY(-1px);
+    }
+    .btn-premium-outline {
+      background: rgba(24, 23, 26, 0.72);
+      color: #f3efe7;
+      border: 1px solid rgba(197, 157, 95, 0.38);
+    }
+    .btn-premium-outline:hover {
+      background: rgba(197, 157, 95, 0.12);
+      border-color: rgba(228, 197, 144, 0.72);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body class="bg-brand-charcoal text-neutral-200 font-sans antialiased selection:bg-brand-gold selection:text-black min-h-screen flex flex-col">
+
+  <!-- Cabecera Minimalista -->
+  <header class="sticky top-0 z-40 bg-[#18171a]/95 backdrop-blur-md border-b border-neutral-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="/#ecosistema-quebrutal" class="inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-neutral-300 hover:text-brand-gold transition-colors whitespace-nowrap shrink-0">
+        <i data-lucide="arrow-left" class="w-4 h-4 text-brand-gold shrink-0"></i>
+        <span class="sm:hidden">Volver</span>
+        <span class="hidden sm:inline">Volver al Ecosistema</span>
+      </a>
+      <span class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.18em] text-brand-gold whitespace-nowrap shrink-0">¡Qué Brutal! · Unidad 02</span>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Institucional de la Unidad -->
+    <section class="relative py-14 sm:py-20 bg-gradient-to-b from-[#141315] via-brand-card to-brand-charcoal border-b border-neutral-800">
+      <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="max-w-3xl space-y-5">
+          <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full border border-brand-gold/40 bg-brand-gold/10 text-brand-gold text-[11px] font-semibold uppercase tracking-[0.14em]">
+            <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+            <span>Unidad 02 · Formación y Conocimiento</span>
+          </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-white leading-[1.08]">
+            ¡Qué Brutal! <span class="italic font-medium text-brand-gold">Academia</span>
+          </h1>
+          <p class="text-[15px] sm:text-lg text-neutral-300 leading-[1.7] font-light max-w-[58ch]">
+            Plataforma de formación y conocimiento gastronómico orientada al rigor técnico, el criterio operativo y la divulgación profesional en cuatro líneas estructuradas.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <a href="https://wa.me/584223409622?text=Hola%20Chef%20Yorman,%20deseo%20informaci%C3%B3n%20sobre%20%C2%A1Qu%C3%A9%20Brutal!%20Academia" target="_blank" rel="noopener noreferrer" class="btn-premium btn-premium-gold w-full sm:w-auto">
+              <span>Solicitar Información</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="/#ecosistema-quebrutal" class="btn-premium btn-premium-outline w-full sm:w-auto">
+              <span>Ver las 3 Unidades</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Las 4 Líneas de Academia -->
+    <section class="py-14 sm:py-20 bg-brand-charcoal">
+      <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold">Estructura Académica</span>
+          <h2 class="text-2xl sm:text-3xl font-serif font-bold text-white mt-2">Cuatro Líneas de Formación y Divulgación</h2>
+          <p class="text-sm text-neutral-400 mt-2 max-w-2xl">
+            Espacio preparado para el desarrollo progresivo de programas, cursos y recursos educativos.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <article class="bg-brand-card border border-neutral-800 hover:border-brand-gold/50 rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-colors">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-gold">Línea 01</span>
+                <i data-lucide="book-open" class="w-5 h-5 text-brand-gold"></i>
+              </div>
+              <h3 class="text-2xl font-serif font-bold text-white">Formación Gastronómica Aplicada</h3>
+              <p class="text-sm text-neutral-400 mt-2.5 leading-relaxed">
+                Técnica, criterio operativo y metodología real en cocina aplicada, sala y barra.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-neutral-800/80 text-xs text-neutral-500">Contenido en preparación</div>
+          </article>
+
+          <article class="bg-brand-card border border-neutral-800 hover:border-brand-gold/50 rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-colors">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-gold">Línea 02</span>
+                <i data-lucide="award" class="w-5 h-5 text-brand-gold"></i>
+              </div>
+              <h3 class="text-2xl font-serif font-bold text-white">Cursos y Programas Especializados</h3>
+              <p class="text-sm text-neutral-400 mt-2.5 leading-relaxed">
+                Talleres y programas intensivos enfocados en técnicas y disciplinas específicas.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-neutral-800/80 text-xs text-neutral-500">Contenido en preparación</div>
+          </article>
+
+          <article class="bg-brand-card border border-neutral-800 hover:border-brand-gold/50 rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-colors">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-gold">Línea 03</span>
+                <i data-lucide="monitor-play" class="w-5 h-5 text-brand-gold"></i>
+              </div>
+              <h3 class="text-2xl font-serif font-bold text-white">Formación Digital</h3>
+              <p class="text-sm text-neutral-400 mt-2.5 leading-relaxed">
+                Guías, recursos digitales y aprendizaje estructurado en modalidad online.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-neutral-800/80 text-xs text-neutral-500">Contenido en preparación</div>
+          </article>
+
+          <article class="bg-brand-card border border-neutral-800 hover:border-brand-gold/50 rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-colors">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-gold">Línea 04</span>
+                <i data-lucide="play-circle" class="w-5 h-5 text-brand-gold"></i>
+              </div>
+              <h3 class="text-2xl font-serif font-bold text-white">Contenido y Divulgación</h3>
+              <p class="text-sm text-neutral-400 mt-2.5 leading-relaxed">
+                Difusión de conocimiento gastronómico y educativo. YouTube contemplado como canal de divulgación de Academia (denominación definitiva del canal pendiente de validación).
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-neutral-800/80 text-xs text-neutral-500">Canal YouTube en validación</div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie Institucional -->
+  <footer class="border-t border-neutral-800 bg-[#141315] py-8">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+      <span>© ¡Qué Brutal! · Maracay, Edo. Aragua · Marca Matriz</span>
+      <div class="flex items-center gap-5">
+        <a href="/food" class="hover:text-brand-gold transition-colors">Food</a>
+        <a href="/chef-en-casa" class="hover:text-brand-gold transition-colors">Chef en Casa</a>
+        <a href="/" class="hover:text-brand-gold transition-colors">Inicio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>lucide.createIcons();</script>
+</body>
+</html>
