@@ -18,6 +18,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lic. Yorman Trabasilo | Chef Profesional & Docente Gastronómico</title>
+  <script>
+    (function () {
+      if (!window.location.hash) {
+        if ('scrollRestoration' in history) {
+          history.scrollRestoration = 'manual';
+        }
+        var forceTop = function () {
+          if (!window.location.hash) {
+            window.scrollTo(0, 0);
+          }
+        };
+        forceTop();
+        document.addEventListener('DOMContentLoaded', forceTop, { once: true });
+        window.addEventListener('load', function () {
+          forceTop();
+          requestAnimationFrame(forceTop);
+        }, { once: true });
+        window.addEventListener('pageshow', forceTop);
+      }
+    })();
+  </script>
   
   <!-- Metadatos de Indexación y SEO On-Page -->
   <meta name="description" content="Sitio oficial del Lic. Yorman Trabasilo. Chef profesional, instructor en Ingenium Gastronomía y fundador de ¡Qué Brutal!. Asesoría culinaria, recetarios y talleres en Maracay, Venezuela.">
