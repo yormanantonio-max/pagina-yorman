@@ -220,6 +220,112 @@
       border-color: rgba(197, 157, 95, 0.6) !important;
       box-shadow: 0 12px 35px -8px rgba(197, 157, 95, 0.22) !important;
     }
+    /* ==========================================================================
+       REFINAMIENTO EDITORIAL PREMIUM: BOTONES, RETRATO Y ANIMACIONES SUTILES
+       ========================================================================== */
+    .btn-premium {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.625rem;
+      min-height: 48px;
+      padding: 0.75rem 1.4rem;
+      border-radius: 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.25s ease,
+                  border-color 0.25s ease,
+                  color 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+      cursor: pointer;
+    }
+    .btn-premium:active {
+      transform: translateY(1px) scale(0.985);
+    }
+    .btn-premium:focus-visible {
+      outline: 2px solid rgba(228, 197, 144, 0.85);
+      outline-offset: 2px;
+    }
+    .btn-premium .btn-icon {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      flex-shrink: 0;
+    }
+    .btn-premium:hover .btn-icon-arrow {
+      transform: translateX(3px);
+    }
+    .btn-premium-gold {
+      background: linear-gradient(135deg, #d7b170 0%, #c59d5f 55%, #b18848 100%);
+      color: #0f0e0d;
+      border: 1px solid rgba(244, 222, 179, 0.45);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32),
+                  0 8px 24px -10px rgba(197, 157, 95, 0.55);
+    }
+    .btn-premium-gold:hover {
+      background: linear-gradient(135deg, #e4c590 0%, #cda566 55%, #ba9150 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42),
+                  0 12px 28px -10px rgba(197, 157, 95, 0.72);
+      transform: translateY(-1px);
+    }
+    .btn-premium-fire {
+      background: linear-gradient(135deg, #ee6b16 0%, #d95204 60%, #b53f00 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 196, 148, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2),
+                  0 8px 24px -10px rgba(232, 93, 4, 0.52);
+    }
+    .btn-premium-fire:hover {
+      background: linear-gradient(135deg, #f57724 0%, #e85d04 60%, #c24502 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28),
+                  0 12px 28px -10px rgba(232, 93, 4, 0.68);
+      transform: translateY(-1px);
+    }
+    .btn-premium-outline {
+      background: rgba(24, 23, 26, 0.72);
+      color: #f3efe7;
+      border: 1px solid rgba(197, 157, 95, 0.38);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04),
+                  0 6px 18px -10px rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(6px);
+    }
+    .btn-premium-outline:hover {
+      background: rgba(197, 157, 95, 0.12);
+      border-color: rgba(228, 197, 144, 0.72);
+      color: #f9f6f0;
+      transform: translateY(-1px);
+    }
+    .portrait-frame-editorial {
+      box-shadow: 0 24px 55px -20px rgba(0, 0, 0, 0.85),
+                  0 0 0 1px rgba(197, 157, 95, 0.22),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-section,
+      .reveal-section.is-visible {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .btn-premium,
+      .btn-premium .btn-icon {
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 <body class="bg-brand-charcoal text-neutral-200 font-sans antialiased selection:bg-brand-gold selection:text-black">
@@ -370,50 +476,57 @@
     <!-- ==========================================================================
          SECCIÓN BIOGRÁFICA Y PERFIL PROFESIONAL (DESCRIPCIÓN ACADÉMICA Y TRAYECTORIA)
          ========================================================================== -->
-    <section class="relative py-16 lg:py-24 bg-gradient-to-b from-[#141315] via-brand-card to-brand-charcoal border-b border-neutral-800 overflow-hidden">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <section class="relative py-12 sm:py-16 lg:py-24 bg-gradient-to-b from-[#141315] via-brand-card to-brand-charcoal border-b border-neutral-800 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           
           <!-- Columna Izquierda: Identidad Académica y Profesional -->
-          <div class="lg:col-span-7 space-y-6 text-left">
-            <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full border border-brand-gold/40 bg-brand-gold/10 text-brand-gold text-xs font-semibold tracking-wider uppercase">
-              <i data-lucide="award" class="w-3.5 h-3.5"></i>
+          <div class="lg:col-span-7 space-y-5 sm:space-y-6 text-left">
+            <div class="inline-flex items-center space-x-2 px-3 sm:px-3.5 py-1.5 rounded-full border border-brand-gold/35 bg-brand-gold/10 text-brand-goldLight text-[10px] sm:text-[11px] font-semibold tracking-[0.12em] leading-snug uppercase max-w-full">
+              <i data-lucide="award" class="w-3.5 h-3.5 shrink-0 text-brand-gold"></i>
               <span>LIC. EN DESARROLLO ENDÓGENO · GASTRONOMÍA · CHEF INSTRUCTOR</span>
             </div>
             
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif text-white leading-tight font-bold">
-              Lic. Yorman Trabasilo <br>
-              <span class="italic font-light text-brand-gold">Chef Profesional & Docente Gastronómico</span>
+            <h1 class="text-[2.25rem] sm:text-5xl lg:text-[3.75rem] font-serif text-white leading-[1.08] tracking-[-0.015em] font-bold">
+              Lic. Yorman Trabasilo
+              <span class="block mt-1.5 text-[1.45rem] sm:text-[2.1rem] lg:text-[2.55rem] italic font-medium leading-[1.18] tracking-normal text-brand-gold">Chef Profesional & Docente Gastronómico</span>
             </h1>
             
-            <p class="text-neutral-300 text-base sm:text-lg leading-relaxed max-w-2xl font-light">
+            <p class="text-neutral-300/95 text-[15px] sm:text-[17px] leading-[1.72] max-w-[54ch] font-light">
               Entiendo la cocina como un oficio de rigor, respeto al producto y servicio honesto. A través de mi experiencia operativa y docente, integro los fogones, la sala y la barra bajo un mismo estándar técnico para compartir saberes, estandarizar procesos y crear vivencias culinarias con identidad.
             </p>
 
             <!-- Indicadores de Autoridad -->
-            <div class="grid grid-cols-2 gap-6 pt-2 max-w-sm border-t border-neutral-800/80">
+            <div class="grid grid-cols-2 gap-6 pt-4 max-w-sm border-t border-neutral-800/90">
               <div>
-                <span class="block text-2xl font-serif font-bold text-brand-gold">+10 Años</span>
-                <span class="text-[11px] text-neutral-400">Oficio y Docencia Culinaria</span>
+                <span class="block text-2xl sm:text-[1.75rem] font-serif font-bold tracking-tight text-brand-gold">+10 Años</span>
+                <span class="block mt-0.5 text-[11px] sm:text-xs text-neutral-400 tracking-wide">Oficio y Docencia Culinaria</span>
               </div>
-              <div>
-                <span class="block text-2xl font-serif font-bold text-brand-gold">Sistema 360°</span>
-                <span class="text-[11px] text-neutral-400">Cocina · Sala · Barra</span>
+              <div class="border-l border-neutral-800/80 pl-5">
+                <span class="block text-2xl sm:text-[1.75rem] font-serif font-bold tracking-tight text-brand-gold">Sistema 360°</span>
+                <span class="block mt-0.5 text-[11px] sm:text-xs text-neutral-400 tracking-wide">Cocina · Sala · Barra</span>
               </div>
             </div>
 
             <!-- Botones de Acción -->
-            <div class="flex flex-wrap gap-4 pt-2">
-              <button onclick="switchTab('talleres-servicios')" class="px-6 py-3.5 bg-brand-gold hover:bg-brand-goldLight text-black font-semibold text-sm rounded transition-colors shadow-lg flex items-center space-x-2">
+            <div class="grid grid-cols-1 sm:flex sm:flex-wrap gap-3 sm:gap-3.5 pt-3">
+              <button onclick="switchTab('talleres-servicios')" class="btn-premium btn-premium-gold w-full sm:w-auto justify-between sm:justify-center">
                 <span>Formación y Servicios</span>
-                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                <i data-lucide="arrow-right" class="w-4 h-4 btn-icon btn-icon-arrow"></i>
               </button>
-              <a href="#ecosistema-quebrutal" class="px-6 py-3.5 bg-brand-fire/90 hover:bg-brand-fire text-white font-semibold text-sm rounded transition-colors shadow-lg flex items-center space-x-2">
-                <i data-lucide="flame" class="w-4 h-4"></i>
-                <span>Ecosistema ¡Qué Brutal!</span>
+              <a href="#ecosistema-quebrutal" class="btn-premium btn-premium-fire w-full sm:w-auto justify-between sm:justify-center">
+                <span class="inline-flex items-center gap-2.5">
+                  <i data-lucide="flame" class="w-4 h-4 btn-icon"></i>
+                  <span>Ecosistema ¡Qué Brutal!</span>
+                </span>
+                <i data-lucide="chevron-right" class="w-4 h-4 sm:hidden opacity-80 btn-icon"></i>
               </a>
-              <button onclick="switchTab('recetas')" class="px-5 py-3.5 border border-neutral-700 hover:border-brand-gold text-white font-medium text-sm rounded transition-colors">
-                Ver Recetario
+              <button onclick="switchTab('recetas')" class="btn-premium btn-premium-outline w-full sm:w-auto justify-between sm:justify-center">
+                <span class="inline-flex items-center gap-2.5">
+                  <i data-lucide="book-open" class="w-4 h-4 text-brand-gold btn-icon"></i>
+                  <span>Ver Recetario</span>
+                </span>
+                <i data-lucide="chevron-right" class="w-4 h-4 sm:hidden opacity-60 text-brand-gold btn-icon"></i>
               </button>
             </div>
           </div>
@@ -421,7 +534,7 @@
           <!-- Columna Derecha: Retrato Oficial del Chef con Filipina Blanca y Presentación de Plato -->
           <div class="lg:col-span-5 relative flex items-center justify-center">
             <!-- Tarjeta Principal del Retrato (Calibrada a Proporción 3:4 Editorial Limpia) -->
-            <div class="relative mx-auto max-w-[380px] sm:max-w-[400px] lg:max-w-[420px] w-full rounded-2xl overflow-hidden border border-brand-gold/40 shadow-2xl bg-neutral-950 group img-card-glow">
+            <div class="relative mx-auto max-w-[340px] sm:max-w-[400px] lg:max-w-[420px] w-full rounded-2xl overflow-hidden border border-brand-gold/40 bg-neutral-950 group img-card-glow portrait-frame-editorial">
               <!-- Marco de la Fotografía Nítida a Resolución Calibrada (764x1024) -->
               <div class="relative aspect-[3/4] w-full overflow-hidden img-zoom-container">
                 <img id="bio-portrait-img" 
@@ -2956,6 +3069,27 @@
 
     document.addEventListener('click', initAudioOnFirstGesture, { once: true });
     document.addEventListener('touchstart', initAudioOnFirstGesture, { once: true });
+
+    // Animación sutil de entrada por sección (respeta prefers-reduced-motion)
+    (function initSectionReveals() {
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const sections = document.querySelectorAll('#tab-inicio > section:not(:first-child)');
+      if (!sections.length) return;
+      if (reduced || !('IntersectionObserver' in window)) {
+        sections.forEach(s => s.classList.add('is-visible'));
+        return;
+      }
+      sections.forEach(s => s.classList.add('reveal-section'));
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+      sections.forEach(s => observer.observe(s));
+    })();
   </script>
 </body>
 </html>
