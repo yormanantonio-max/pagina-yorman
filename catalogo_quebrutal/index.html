@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MSZZZ5HM4C"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-MSZZZ5HM4C', {
+      page_title: document.title,
+      page_location: window.location.href,
+      send_page_view: true
+    });
+  </script>
+
   <meta charset="UTF-8" />
   <base href="/catalogo_quebrutal/" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
@@ -541,7 +555,7 @@
       },
 
       // ------------------------------------------------------------------------
-      // LÍNEA 03: DESAYUNOS & SABORES CRIOLLOS
+      // LÍNEA 03: ¡QUÉ BRUTAL! BREAKFAST
       // Solo precios autorizados; sin inventar datos para ítems pendientes.
       // ------------------------------------------------------------------------
       {
@@ -2175,7 +2189,7 @@
                   </article>
                 )}
 
-                {/* DESAYUNOS & SABORES CRIOLLOS — Acceso principal independiente debajo de Especial Tradicional */}
+                {/* ¡QUÉ BRUTAL! BREAKFAST — Acceso principal independiente debajo de Especial Tradicional */}
                 <section id="desayunos-criollos" aria-labelledby="desayunos-criollos-heading" className="mt-6 sm:mt-8">
                   <article
                     onClick={() => navigateTo('desayunos')}
@@ -2186,7 +2200,7 @@
                       <SmartImage
                         localSrc="assets/desayunos/portada-desayunos.jpg"
                         fallbackSrc={null}
-                        alt="Desayunos y sabores criollos ¡Qué Brutal!"
+                        alt="¡Qué Brutal! Breakfast"
                         className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#111418] via-black/15 to-transparent md:bg-gradient-to-r md:from-transparent md:via-transparent md:to-[#111418]/90" />
@@ -2855,7 +2869,7 @@
           )}
 
           {/* ====================================================================
-              VISTA 3B: CATÁLOGO DESAYUNOS & SABORES CRIOLLOS
+              VISTA 3B: CATÁLOGO ¡QUÉ BRUTAL! BREAKFAST
               ==================================================================== */}
           {activeView === 'desayunos' && (
             <main className="flex-1">

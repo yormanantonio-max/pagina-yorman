@@ -13,6 +13,24 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://pagina-yorman.vercel.app/food</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pagina-yorman.vercel.app/academia</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pagina-yorman.vercel.app/chef-en-casa</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://pagina-yorman.vercel.app/pdf/las-4-maravillas-de-venezuela.pdf</loc>
     <lastmod>2026-11-02</lastmod>
     <changefreq>monthly</changefreq>
