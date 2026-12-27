@@ -552,7 +552,7 @@
         catalogOrder: 1,
         priceUSD: 1.70,
         currency: 'USD',
-        badge: 'DESAYUNOS & CRIOLLOS',
+        badge: '¡QUÉ BRUTAL! BREAKFAST',
         availability: 'Consultar disponibilidad',
         orderModality: 'Consulta disponibilidad y pedidos por WhatsApp',
         presentation: '',
@@ -580,7 +580,7 @@
         catalogOrder: 2,
         priceUSD: 1.70,
         currency: 'USD',
-        badge: 'DESAYUNOS & CRIOLLOS',
+        badge: '¡QUÉ BRUTAL! BREAKFAST',
         availability: 'Consultar disponibilidad',
         orderModality: 'Consulta disponibilidad y pedidos por WhatsApp',
         presentation: '',
@@ -731,7 +731,7 @@
         imagePosition: 'center',
         placeholderIcon: '🥤',
         shortDescription: 'Jugo de parchita para acompañar tus desayunos y sabores criollos.',
-        fullDescription: 'Jugo de parchita de nuestra línea Desayunos & Sabores Criollos. Escríbenos por WhatsApp para consultar disponibilidad.',
+        fullDescription: 'Jugo de parchita de nuestra línea ¡Qué Brutal! Breakfast. Escríbenos por WhatsApp para consultar disponibilidad.',
         ingredients: [],
         craftNotes: '',
         whatsappActionLabel: 'Pedir por WhatsApp',
@@ -1669,7 +1669,7 @@
         []
       );
 
-      // Desayunos & Sabores Criollos (sección principal en portada, sin productos de Cocina Navideña)
+      // ¡Qué Brutal! Breakfast (sección principal en portada, sin productos de Cocina Navideña)
       const permanentDesayunos = useMemo(
         () => CATALOG_DATA.filter((p) => p.published && p.catalogLine === 'desayunos' && p.section !== 'navidad').sort((a, b) => (a.catalogOrder || a.order) - (b.catalogOrder || b.order)),
         []
@@ -1891,7 +1891,7 @@
                     activeView === 'desayunos' ? 'bg-white/10 text-qb-gold' : 'text-gray-200 hover:bg-white/5'
                   }`}
                 >
-                  Desayunos &amp; Sabores Criollos
+                  ¡Qué Brutal! Breakfast
                 </button>
                 <button
                   onClick={() => navigateTo('quienes-somos')}
@@ -2179,7 +2179,7 @@
                     onClick={() => navigateTo('desayunos')}
                     className="group rounded-2xl overflow-hidden bg-[#111418] border border-qb-gold/30 hover:border-qb-gold/65 transition-colors grid grid-cols-1 md:grid-cols-12 cursor-pointer shadow-xl"
                   >
-                    {/* Fotografía oficial de portada Desayunos & Sabores Criollos */}
+                    {/* Fotografía oficial de portada ¡Qué Brutal! Breakfast */}
                     <div className="relative h-52 sm:h-60 md:h-auto md:min-h-[220px] md:col-span-5 bg-black overflow-hidden">
                       <SmartImage
                         localSrc="assets/desayunos/portada-desayunos.jpg"
@@ -2200,7 +2200,7 @@
                           id="desayunos-criollos-heading"
                           className="font-display text-2xl sm:text-3xl font-black text-white mt-1.5 tracking-tight"
                         >
-                          ☕ DESAYUNOS &amp; SABORES CRIOLLOS
+                          ☕ ¡QUÉ BRUTAL! BREAKFAST
                         </h2>
                         <p className="text-sm sm:text-base text-gray-300 mt-2 leading-relaxed">
                           Empanadas, hallaquitas, chicharrón, café, jugos y tortas tradicionales con el sabor genuino de nuestra cocina.
@@ -2879,14 +2879,14 @@
                   </button>
                 </div>
 
-                {/* Encabezado compacto de Desayunos & Sabores Criollos */}
+                {/* Encabezado compacto de ¡Qué Brutal! Breakfast */}
                 <div className="mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                   <div>
                     <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-qb-gold">
                       Tradición Venezolana
                     </span>
                     <h1 className="font-display text-2xl sm:text-4xl font-black text-white mt-1 tracking-tight">
-                      ☕ Desayunos &amp; Sabores Criollos
+                      ☕ ¡Qué Brutal! Breakfast
                     </h1>
                     <p className="text-xs sm:text-sm text-gray-400 mt-1 max-w-2xl">
                       Empanadas, hallaquitas, chicharrón, café, jugos y tortas tradicionales con el sabor genuino de nuestra cocina.
